@@ -422,7 +422,7 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
 
   <section id="contact" class="contact">
     <div class="in split">
-      <div class="side"><h2>어떤 일이<br>필요하세요?</h2><p>전화 <a href="tel:01040693969">010-4069-3969</a><br>메일 <a href="mailto:uilmui@uilmui.com">uilmui@uilmui.com</a><br>아래 양식을 채우면 메일 앱에 내용이 담겨 열립니다. 보내기만 누르시면 됩니다.</p></div>
+      <div class="side"><h2>어떤 일이<br>필요하세요?</h2><p>전화 <a href="tel:01040693969">010-4069-3969</a><br>메일 <a href="mailto:uilmui@uilmui.com">uilmui@uilmui.com</a><br>아래 양식을 보내시면 담당자에게 바로 전달됩니다. 영업일 하루 안에 연락드립니다.</p></div>
       <form class="card form" id="form" onsubmit="return false">
         <div class="purpose full" role="group" aria-label="문의 목적">
           <button type="button" data-p="kids" aria-pressed="false">원아모집 체험 세트</button>
@@ -440,8 +440,9 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
         <label class="full">이메일<input id="em" type="email" autocomplete="email"></label>
         <label class="full">더 알려주실 내용 (선택)<textarea id="memo" placeholder="지금 계정 상황, 원하는 시작 시기"></textarea></label>
         <label class="agree"><input type="checkbox" id="ok"> 상담 답변을 위해 이름 · 연락처 · 이메일 · 문의 내용을 수집하고, 상담이 끝나면 14일 안에 지우는 데 동의합니다 (필수) · <a href="privacy.html" target="_blank" style="text-decoration:underline">개인정보 처리방침</a></label>
-        <button class="btn" type="button" id="make">메일로 문의 보내기</button>
-        <small>메일 앱이 열리지 않으면 아래 내용을 복사해 uilmui@uilmui.com으로 보내 주세요.</small>
+        <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button class="btn" type="button" id="make">문의 보내기</button>
+        <small>연락처나 이메일 중 하나는 꼭 적어 주세요.</small>
         <div class="out" id="out" aria-live="polite"></div>
       </form>
     </div>
@@ -525,11 +526,20 @@ document.querySelectorAll('.sentence select').forEach(x=>x.addEventListener('cha
 function bindNeed(){document.querySelectorAll('[data-need]').forEach(a=>a.onclick=()=>setPurpose(a.dataset.need))}
 render();setPurpose('plan');document.fonts&&document.fonts.ready.then(fitAll);
 const v=id=>document.getElementById(id).value.trim();
-document.getElementById('make').onclick=()=>{
- const o=document.getElementById('out');
- if(!document.getElementById('ok').checked){o.textContent='개인정보 수집 · 이용에 동의해야 문의를 보낼 수 있습니다.';o.classList.add('on');return}
- o.textContent=`[${labels[purpose]}]\n저는 ${v('biz')}${jong(v('biz'))?'을':'를'} 운영하고 있고, ${v('need')}${jong(v('need'))?'이':'가'} 필요합니다. 예산은 ${v('budget')}입니다.\n\n이름 또는 상호: ${v('nm')||'—'}\n연락처: ${v('ph')||'—'}\n이메일: ${v('em')||'—'}${v('memo')?'\n\n'+v('memo'):''}`;o.classList.add('on');
- location.href='mailto:uilmui@uilmui.com?subject='+encodeURIComponent('[유일무이 문의] '+labels[purpose]+' · '+(v('nm')||''))+'&body='+encodeURIComponent(o.textContent);
+const API='https://uilmui-contact.uilmui.workers.dev',T0=Date.now();
+document.getElementById('make').onclick=async()=>{
+ const o=document.getElementById('out'),b=document.getElementById('make');
+ const say=m=>{o.textContent=m;o.classList.add('on')};
+ if(!document.getElementById('ok').checked){say('개인정보 수집 · 이용에 동의해야 문의를 보낼 수 있습니다.');return}
+ if(!v('ph')&&!v('em')){say('연락처나 이메일 중 하나를 적어 주세요.');return}
+ b.disabled=true;b.textContent='보내는 중…';
+ try{
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({purpose:labels[purpose],biz:v('biz'),need:v('need'),budget:v('budget'),nm:v('nm'),ph:v('ph'),em:v('em'),memo:v('memo'),agree:true,hp:v('hp'),t:Date.now()-T0})});
+  if(!r.ok)throw 0;
+  say('문의를 보냈습니다. 영업일 하루 안에 연락드리겠습니다.');b.textContent='보냈습니다';
+ }catch(e){
+  say('지금 전송이 안 됐습니다. 전화 010-4069-3969 또는 메일 uilmui@uilmui.com으로 연락 주세요.');b.disabled=false;b.textContent='문의 보내기';
+ }
 };
 }
 </script>
