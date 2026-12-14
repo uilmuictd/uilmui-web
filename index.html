@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유일무이 UILMUI · 홍보·디자인 월 구독</title>
+<meta name="claude:search" content="주식회사 유일무이 홈페이지. 홍보·디자인 월 구독 요금, 브랜드별 제작 사례, 어린이집 원아모집 체험 세트, 상담 문의 양식이 있는 회사 소개 웹사이트입니다.">
+<meta name="description" content="주식회사 유일무이. 기획부터 제작·업로드까지 홍보·디자인을 매달 대신 맡습니다. 어린이집 원아모집 체험 세트 운영 중.">
+<style>
+@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(fonts/Pretendard-Medium.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format('woff2')}
+/* v4: 그로우잇과 같은 '구역 순서와 배치 방식'(가운데 폭 고정, 둥근 카드, 회색 띠 번갈아)을 따르되
+   문구 · 색 · 서체 · 그림은 모두 우리 것. 색은 검정 + 차가운 회색, 포인트는 검정 카드 하나. */
+:root{--ink:#111;--sub:#6b6f76;--mute:#9aa0a6;--line:#e6e7ea;--band:#f4f5f7;--card:#fff;--soft:#eceef1;--max:1040px;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:var(--max);margin:0 auto;padding:0 20px}
+.draft{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 12px}
+.band{background:var(--band)}
+section{padding:clamp(72px,9vw,120px) 0}
+h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.25;letter-spacing:-.03em;font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.head p{margin:0;color:var(--sub);font-size:14px;text-align:right}
+.more{font-size:14px;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;cursor:pointer}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.04em;margin-right:auto}
+.top nav{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--sub);letter-spacing:.01em}
+.top nav a:hover{color:var(--ink)}
+.top .btn{padding:9px 16px;font-size:14px}
+
+/* 첫 화면 */
+.hero{padding:28px 0 0}
+.herocard{position:relative;border-radius:28px;background:var(--ink);color:#fff;text-align:center;padding:clamp(72px,10vw,128px) 24px clamp(88px,11vw,140px);overflow:hidden}
+.herocard::before{content:"UILMUI";position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);font-weight:800;font-size:clamp(120px,22vw,260px);letter-spacing:-.06em;line-height:1;color:#1f1f21;white-space:nowrap;pointer-events:none}
+.herocard>*{position:relative}
+.herocard h1{margin:0;font-size:clamp(34px,5vw,60px);line-height:1.18;letter-spacing:-.04em;font-weight:700}
+.herocard p{margin:18px 0 30px;color:#b9bcc2;font-size:16px}
+.herocard .btn{background:#fff;color:var(--ink)}
+.herocard .down{position:absolute;left:28px;bottom:22px;font-size:13px;color:#8d9097}
+.kinds{display:flex;overflow:hidden;margin:30px 0 34px;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.kinds .track{display:flex;flex:none;gap:44px;margin:0;padding:0 22px;list-style:none;color:var(--mute);font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap;animation:flow 70s linear infinite}
+.kinds:hover .track{animation-play-state:paused}
+@keyframes flow{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.kinds .track{animation:none}.kinds .track[aria-hidden]{display:none}.kinds{mask-image:none;-webkit-mask-image:none}.kinds .track{flex-wrap:wrap;white-space:normal;justify-content:center;gap:10px 28px}}
+
+/* 카드 공통 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc{padding:26px 24px 24px;display:flex;flex-direction:column;gap:6px}
+.num{font-size:12px;font-weight:700;color:var(--mute)}
+.svc h3{margin:6px 0 0;font-size:20px;letter-spacing:-.02em}
+.svc>p{margin:0 0 18px;color:var(--sub);font-size:14px}
+.mini{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12.5px;background:#fff}
+.mini .t{font-weight:700;margin-bottom:10px;font-size:12px}
+.plan-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:var(--band);margin-top:6px}
+.plan-row small{color:var(--mute)}
+.pill{font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:2px 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tiles i{aspect-ratio:4/5;border-radius:8px;display:block}
+.tiles i:nth-child(1){background:linear-gradient(160deg,#d9dce1,#b9bec6)}
+.tiles i:nth-child(2){background:linear-gradient(160deg,#2b2d31,#55585e)}
+.tiles i:nth-child(3){background:linear-gradient(160deg,#eef0f3,#cfd3d9)}
+.flow{display:flex;align-items:center;justify-content:space-between;padding:6px 2px}
+.flow span{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub)}
+.flow em{font-style:normal;width:38px;height:38px;border-radius:10px;background:var(--band);display:grid;place-items:center;font-size:16px;color:var(--ink)}
+.flow hr{flex:1;border:0;border-top:1px dashed var(--line);margin:0 6px 18px}
+.mini .foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between}
+
+/* 고민 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.eyebrow{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 14px}
+.split p.lead{color:var(--sub);margin:18px 0 22px;font-size:15px}
+.calcard{padding:22px}
+.calcard .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:14px}
+.calcard .t small{font-weight:500;color:var(--mute)}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mgrid i{aspect-ratio:1;border-radius:8px;background:var(--band);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--mute)}
+.mgrid i.on{background:var(--ink);color:#fff}
+.calcard .note{margin-top:14px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.calcard .note b{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);margin-top:56px;padding-top:28px}
+.three h3{margin:0 0 6px;font-size:16px;display:flex;gap:10px;align-items:center}
+.three h3 i{font-style:normal;font-size:11px;font-weight:700;width:24px;height:24px;border-radius:99px;background:var(--band);display:grid;place-items:center}
+.three p{margin:0;color:var(--sub);font-size:14px}
+
+/* 한 달 예시: 왼쪽 업종 탭 + 오른쪽 판 */
+.ex{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tabs button{all:unset;cursor:pointer;padding:12px 14px;border-radius:10px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between}
+.tabs button[aria-selected=true]{background:var(--band);color:var(--ink);font-weight:700}
+.tabs button:focus-visible{outline:2px solid var(--ink)}
+.tabs small{color:var(--mute);font-size:12px;padding:10px 14px 0}
+.board{padding:24px}
+.board .bh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.board h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.board .bh p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.board .sum{font-size:13px;color:var(--sub);text-align:right;white-space:nowrap}
+.board .sum b{display:block;color:var(--ink);font-size:22px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.week h4{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600}
+.post{border-radius:10px;padding:10px 11px;margin-bottom:8px;font-size:13px;line-height:1.4;background:var(--band)}
+.post b{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
+.post.big{background:var(--ink);color:#fff}.post.big b{color:#a9acb2}
+.board .cap{margin:10px 0 0;font-size:12px;color:var(--mute)}
+
+
+.board .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.board .grid.w2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.board .grid button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;background:var(--band);aspect-ratio:4/5}
+.board .grid.w2 button,.board .grid.f3 button{aspect-ratio:16/10}
+.board .grid.f3 button{aspect-ratio:16/9}
+.board .grid img{width:100%;height:100%;object-fit:contain;display:block}
+.board .grid.w2 img,.board .grid.f3 img{object-fit:cover}
+.board .grid button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.board video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#000;margin-top:18px}
+.tabs button span.c{color:var(--mute);font-size:12px;font-weight:400}
+dialog.lb{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.82)}
+dialog.lb img{max-width:92vw;max-height:88vh;display:block;border-radius:8px}
+dialog.lb button{position:fixed;top:16px;right:20px;background:#fff;border:0;border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer}
+/* 진행 */
+.proc{padding:34px 28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps>div{position:relative;text-align:center;padding:0 10px}
+.steps .n{position:relative;z-index:1;width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin:0 auto 18px}
+.steps>div:not(:last-child)::after{content:"";position:absolute;left:calc(50% + 17px);right:calc(-50% + 17px);top:17px;border-top:1px solid var(--line)}
+.steps h3{margin:0 0 4px;font-size:18px}
+.steps dl{margin:0;font-size:13.5px}
+.steps dt{color:var(--mute);font-size:12px;margin-top:12px}
+.steps dd{margin:2px 0 0}
+
+/* 요금 */
+.seg{display:inline-flex;background:var(--band);border-radius:10px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:none;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--sub)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tier{padding:26px 24px;display:flex;flex-direction:column}
+.tier.rec{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier header{display:flex;justify-content:space-between;align-items:center}
+.tier h3{margin:0;font-size:20px}
+.tier .badge{font-size:11px;font-weight:700;background:#fff;color:var(--ink);border-radius:99px;padding:3px 9px}
+.tier .who{margin:4px 0 20px;font-size:13px;color:var(--sub)}
+.tier.rec .who,.tier.rec .was,.tier.rec li span{color:#a9acb2}
+.tier .price{font-size:32px;font-weight:700;letter-spacing:-.03em}
+.tier .price small{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
+.tier .was{font-size:13px;color:var(--mute);min-height:1.6em}
+.tier ul{list-style:none;margin:18px 0 22px;padding:16px 0 0;border-top:1px solid var(--line);font-size:14px;flex:1}
+.tier.rec ul{border-color:#2d2f33}
+.tier li{display:flex;justify-content:space-between;padding:5px 0}
+.tier li span{color:var(--sub)}
+.tier .btn{justify-content:center;width:100%}
+.tier:not(.rec) .btn{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tier.rec .btn{background:#fff;color:var(--ink)}
+.terms{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.rows2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:28px;border-top:1px solid var(--line)}
+.rows2 div{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.rows2 small{display:block;color:var(--mute);font-size:12px}
+.rows2 b{white-space:nowrap}
+.fold{margin-top:16px}
+.fold details{border-bottom:1px solid var(--line);padding:14px 4px}
+.fold summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.fold summary::after{content:"+";color:var(--mute)}.fold details[open] summary::after{content:"–"}
+.fold summary::-webkit-details-marker{display:none}
+.fold .tb{padding-top:12px;font-size:13.5px;color:var(--sub)}
+.fold table{width:100%;border-collapse:collapse}
+.fold td{padding:7px 0;border-top:1px solid var(--line)}.fold td:last-child{text-align:right}
+.calc{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:10px 0}
+.calc span:nth-child(even){text-align:right}
+.calc .s{color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:6px}
+.banner{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;border-radius:var(--r);background:var(--band)}
+.banner h3{margin:0;font-size:20px}
+.banner p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.banner.dark{background:var(--ink);color:#fff;margin-top:12px}
+.banner.kids{background:#fff;border:1px solid var(--ink)}.banner.kids p{max-width:640px}
+.banner.dark p{color:#a9acb2}.banner.dark .btn{background:#fff;color:var(--ink)}
+
+/* 질문 */
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
+.faq .side p{color:var(--sub);font-size:14px;margin:16px 0 0}
+.qa details{border-bottom:1px solid var(--line);padding:18px 4px}
+.qa details:first-child{border-top:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px}
+.qa summary::after{content:"+";color:var(--mute);font-weight:400}.qa details[open] summary::after{content:"–"}
+.qa summary::-webkit-details-marker{display:none}
+.qa details p{margin:10px 0 0;color:var(--sub);font-size:14px}
+
+/* 팁 */
+.tip{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tip .cover{aspect-ratio:16/9;background:var(--band);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.tip:nth-child(2) .cover{background:#e9ebee}.tip:nth-child(3) .cover{background:var(--ink);color:#fff}
+.tip .cover small{font-size:11px;font-weight:700;opacity:.6}
+.tip .cover strong{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+.tip ul{margin:0;padding:16px 20px 20px 36px;font-size:13.5px;color:var(--sub)}
+
+/* 문의 */
+.contact{background:var(--band)}
+.contact .split{align-items:start}
+.contact .side p{color:var(--sub);font-size:14px;margin:16px 0 0}
+.form{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.form label.full{grid-column:1/-1}
+.form input,.form select,.form textarea{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:400;background:#fff}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+.form .full{grid-column:1/-1}
+.purpose{display:flex;flex-wrap:wrap;gap:6px}
+.purpose button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px;cursor:pointer;color:var(--sub)}
+.purpose button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.sentence{margin:4px 0 6px;font-size:clamp(19px,1.9vw,24px);line-height:1.9;font-weight:600;letter-spacing:-.02em}
+.sentence select{appearance:none;-webkit-appearance:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;font:inherit;letter-spacing:inherit;padding:0 1.1em 0 .1em;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - .55em) 55%,calc(100% - .3em) 55%;background-size:.25em .25em;background-repeat:no-repeat}
+.sentence select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.form .agree{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--sub)}
+.form .btn{grid-column:1/-1;justify-content:center;padding:15px}
+.form small{grid-column:1/-1;color:var(--mute);font-size:12px;text-align:center}
+.out{grid-column:1/-1;display:none;white-space:pre-wrap;background:var(--band);border-radius:10px;padding:14px;font-size:13px}
+.out.on{display:block}
+
+.now2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nowcard,.nextcard{padding:28px 26px;display:flex;flex-direction:column;gap:10px}
+.nowcard h3,.nextcard h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.nowcard p,.nextcard p{margin:0;color:var(--sub);font-size:15px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ink);color:#fff}
+.nextcard .tag{background:var(--band);color:var(--sub)}
+.nowcard ul{margin:4px 0 12px;padding-left:18px;font-size:14px}
+.nowcard .btn{align-self:flex-start;margin-top:auto}
+.demo{margin-top:6px;aspect-ratio:16/9;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute);font-size:13px;background:var(--band)}
+.nextcard small{color:var(--mute);font-size:12px}
+@media(max-width:860px){.now2{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;font-size:13px;color:var(--sub)}
+footer .in{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+
+@media(max-width:860px){
+ .top nav{display:none}
+ .head{flex-direction:column;align-items:flex-start}.head p{text-align:left}
+ .cards3,.split,.three,.ex,.faq,.rows2,footer .in{grid-template-columns:1fr}
+ .tabs{flex-direction:row;overflow-x:auto}.tabs small{display:none}
+ .weeks,.steps{grid-template-columns:1fr 1fr}
+ .steps{row-gap:28px}.steps>div:nth-child(2n)::after{display:none}
+ .banner{flex-direction:column;align-items:flex-start}
+ .form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#">UILMUI</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">About</a><a href="#service">Service</a><a href="#work">Work</a><a href="#process">Process</a><a href="#plan">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="in">
+      <div class="herocard">
+        <h1>모든 사업자에게,<br>똑똑한 업무 에이전트를.</h1>
+        <p>지금은 홍보와 디자인부터 대신합니다. 기획 · 제작 · 업로드까지 월 구독으로.</p>
+        <a class="btn" href="#contact">우리 브랜드 상담하기</a>
+        <span class="down">아래로 내려 보세요</span>
+      </div>
+      <div class="kinds" aria-label="업종">
+        <ul class="track"><li>Café</li><li>Bakery</li><li>Restaurant</li><li>Wine Bar</li><li>Coffee Roastery</li><li>Brewery</li><li>Hair Salon</li><li>Nail Studio</li><li>Skincare</li><li>Cosmetics</li><li>Fragrance</li><li>Spa</li><li>Pilates</li><li>Yoga</li><li>Fitness</li><li>Golf</li><li>Hotel</li><li>Hanok Stay</li><li>Glamping</li><li>Travel</li><li>Fashion</li><li>Eyewear</li><li>Jewelry</li><li>Furniture</li><li>Interior</li><li>Architecture</li><li>Real Estate</li><li>Florist</li><li>Pet Care</li><li>Clinic</li><li>Dental</li><li>Pharmacy</li><li>Education</li><li>Kids</li><li>Bookstore</li><li>Gallery</li><li>Music</li><li>Wedding</li><li>Photography</li><li>Automotive</li><li>E-commerce</li><li>Grocery</li><li>Farm</li><li>Tech</li><li>Startup</li><li>Finance</li><li>Law Firm</li><li>Public Sector</li><li>Nonprofit</li></ul>
+        <ul class="track" aria-hidden="true"><li>Café</li><li>Bakery</li><li>Restaurant</li><li>Wine Bar</li><li>Coffee Roastery</li><li>Brewery</li><li>Hair Salon</li><li>Nail Studio</li><li>Skincare</li><li>Cosmetics</li><li>Fragrance</li><li>Spa</li><li>Pilates</li><li>Yoga</li><li>Fitness</li><li>Golf</li><li>Hotel</li><li>Hanok Stay</li><li>Glamping</li><li>Travel</li><li>Fashion</li><li>Eyewear</li><li>Jewelry</li><li>Furniture</li><li>Interior</li><li>Architecture</li><li>Real Estate</li><li>Florist</li><li>Pet Care</li><li>Clinic</li><li>Dental</li><li>Pharmacy</li><li>Education</li><li>Kids</li><li>Bookstore</li><li>Gallery</li><li>Music</li><li>Wedding</li><li>Photography</li><li>Automotive</li><li>E-commerce</li><li>Grocery</li><li>Farm</li><li>Tech</li><li>Startup</li><li>Finance</li><li>Law Firm</li><li>Public Sector</li><li>Nonprofit</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="in">
+      <div class="head"><h2>유일무이가<br>하는 일.</h2><p>매일 반복되는 업무를<br>대신 맡습니다.</p></div>
+      <div class="now2">
+        <article class="card nowcard"><span class="tag">지금</span><h3>홍보 · 디자인 대행</h3><p>유일무이 담당자가 매달 기획하고, 만들고, 올립니다. 사람과 AI가 함께 일합니다.</p>
+          <ul><li>월 구독: 매달 정해진 양을 맡기기</li><li>한 건: 필요한 작업만 견적으로</li><li>기업 · 기관 광고기획</li></ul>
+          <a class="btn" href="#plan">요금 보기</a></article>
+        <article class="card nextcard"><span class="tag">준비 중</span><h3>유일무이 에이전트</h3><p>가게 정보를 한 번 알려 주시면, 공지 · 안내문, 고객 응대 초안, 운영 정리, 업종 정보, 홍보물을 에이전트가 먼저 만들어 둡니다. 사장님은 확인하고 승인만 하시면 됩니다.</p>
+          <small>출시 전 컨셉입니다. 지금은 이용하실 수 없습니다.</small></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" class="band">
+    <div class="in">
+      <div class="head"><h2>기획부터 업로드까지<br>한 곳에서.</h2><p>매달 같은 사람이<br>같은 톤으로 맡습니다.</p></div>
+      <div class="cards3">
+        <article class="card svc"><span class="num">01</span><h3>월간 기획</h3><p>업종 · 시즌 · 이벤트에 맞춰 한 달 주제를 먼저 정합니다.</p>
+          <div class="mini"><div class="t">이번 달 계획</div>
+            <div class="plan-row"><span>브랜드 이야기<br><small>피드 · 스토리</small></span><span class="pill">4건</span></div>
+            <div class="plan-row"><span>메뉴 · 제품<br><small>피드 · 카드뉴스 · 숏폼</small></span><span class="pill">10건</span></div>
+            <div class="plan-row"><span>손님 · 소식<br><small>스토리 · 공지</small></span><span class="pill">6건</span></div>
+          </div></article>
+        <article class="card svc"><span class="num">02</span><h3>제작</h3><p>피드 · 카드뉴스 · 스토리 · 숏폼을 브랜드 톤으로 만듭니다.</p>
+          <div class="mini"><div class="t">이번 주 제작</div><div class="tiles"><i></i><i></i><i></i></div><div class="foot"><span>건당 수정 2회</span><span>3영업일</span></div></div></article>
+        <article class="card svc"><span class="num">03</span><h3>업로드 · 관리</h3><p>문구를 쓰고 예약 게시한 뒤, 월말에 반응을 정리합니다.</p>
+          <div class="mini"><div class="t">게시 흐름</div><div class="flow"><span><em>✎</em>문구</span><hr><span><em>◷</em>예약</span><hr><span><em>✓</em>게시</span></div><div class="foot"><span>월간 리포트</span><span>매월 말</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="in">
+      <div class="split">
+        <div>
+          <p class="eyebrow">이런 상황이라면</p>
+          <h2>계정은 만들었는데,<br>마지막 게시물이 한 달 전인가요?</h2>
+          <p class="lead">바쁜 달엔 멈추고, 올릴 때마다 분위기가 바뀝니다.<br>계획을 먼저 세우면 꾸준함은 따라옵니다.</p>
+          <a class="more" href="#work">작업물 보기 ↓</a>
+        </div>
+        <div class="card calcard" aria-label="게시 기록 예시 그림">
+          <div class="t"><span>지난달 게시 기록</span><small>예시</small></div>
+          <div class="mgrid" id="mgrid"></div>
+          <div class="note">한 달 동안 <b>2건</b> · 매주 쓸 수 있었던 날은 많았습니다</div>
+        </div>
+      </div>
+      <div class="three">
+        <div><h3><i>1</i>일정을 먼저</h3><p>월초에 한 달 게시 일정을 확정합니다.</p></div>
+        <div><h3><i>2</i>톤은 하나로</h3><p>색 · 서체 · 말투를 처음에 정해 끝까지 지킵니다.</p></div>
+        <div><h3><i>3</i>결과는 숫자로</h3><p>월말 리포트로 반응을 보고 다음 달에 반영합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="in">
+      <div class="head"><h2>브랜드별 제작 사례.</h2><p>모두 포트폴리오용 가상 브랜드입니다</p></div>
+      <div class="ex">
+        <div class="tabs" role="tablist" aria-label="브랜드" id="tabs"></div>
+        <div class="card board" role="tabpanel" id="board"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="band">
+    <div class="in">
+      <div class="head"><h2>이렇게 진행합니다.</h2><a class="more" href="#contact">상담 신청 ↗</a></div>
+      <div class="card proc">
+        <div class="steps">
+          <div><span class="n">01</span><h3>상담 · 준비</h3><dl><dt>듣기</dt><dd>업종 · 목표 · 예산</dd><dt>정하기</dt><dd>색 · 서체 · 말투</dd></dl></div>
+          <div><span class="n">02</span><h3>월간 기획</h3><dl><dt>월초</dt><dd>한 달 주제와 일정</dd><dt>확인</dt><dd>대표님 승인 후 제작</dd></dl></div>
+          <div><span class="n">03</span><h3>제작 · 게시</h3><dl><dt>제작</dt><dd>시안 → 수정 2회</dd><dt>게시</dt><dd>문구 작성 · 예약 업로드</dd></dl></div>
+          <div><span class="n">04</span><h3>리포트</h3><dl><dt>월말</dt><dd>올린 것과 반응 정리</dd><dt>반영</dt><dd>다음 달 계획 조정</dd></dl></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="in">
+      <div class="head"><h2>매달 맡기는 요금.</h2><p>모든 업종 같은 가격 · 부가세 별도</p></div>
+      <div class="seg" role="group" aria-label="약정 기간">
+        <button type="button" data-term="0" aria-pressed="true">약정 없음</button>
+        <button type="button" data-term="6" aria-pressed="false">6개월 약정</button>
+        
+        <button type="button" data-term="12" aria-pressed="false">12개월 약정</button>
+      </div>
+      <div class="cards3" id="tiers"></div>
+      <p class="terms" id="termnote"></p>
+
+      <div class="rows2" hidden>
+        
+        
+        
+        
+      </div>
+
+      <div class="fold">
+        <details><summary>'건'은 이렇게 셉니다</summary><div class="tb"><table><tbody>
+          <tr><td>피드 · 카드뉴스 1장</td><td>1건</td></tr><tr><td>스토리 · 배너 · 썸네일 1종</td><td>1건</td></tr><tr><td>포스터 · 전단 1면</td><td>2건</td></tr><tr><td>숏폼 영상 15초 (사진 편집형)</td><td>4건</td></tr><tr><td>목록에 없는 작업</td><td>요청할 때 안내</td></tr><tr><td>월 작업량을 넘는 작업</td><td>1건 40,000원</td></tr>
+        </tbody></table><p>건수 안에서 작업 종류는 자유입니다. 남은 건은 다음 달로 이월 · 건당 수정 2회</p></div></details>
+        <details><summary>하지 않는 일</summary><div class="tb"><p>세무 · 노무 · 법률 신고 대행, 촬영, 광고비는 구독에 들어 있지 않습니다.</p></div></details>
+        <details><summary>약정 중간에 그만둘 때</summary><div class="tb"><p>약정으로 받은 할인만 돌려받습니다. 남은 달 요금이나 따로 정한 위약금은 없습니다.</p><div class="calc" id="calc"></div><p>회사 책임으로 그만두거나, 약관이 바뀌어 동의하지 않고 해지할 때는 돌려받지 않습니다. 약정 없는 구독은 다음 결제일 14일 전까지 신청하면 다음 달부터 청구하지 않습니다.</p></div></details>
+      </div>
+
+      <div class="banner kids"><div><h3>어린이집 원아모집 체험 세트</h3><p>포스터 · 전단 · 인스타 피드 4장 · 스토리 2장을 원의 운영 방향에 맞춰 한 번에. 150,000원(부가세 별도) · 2026년 12월 31일까지 선착순 10곳 · 계약 후 3일 안에 파일 납품 · 체험 후 구독하시면 체험비를 첫 달 요금에서 빼 드립니다.</p></div><a class="btn" href="#contact" data-need="kids">체험 세트 신청</a></div>
+      <div class="banner"><div><h3>한 건만 필요하세요?</h3><p>필요한 작업만 골라 견적으로 진행합니다.</p></div><a class="btn" href="#contact" data-need="project">견적 받기</a></div>
+      <div class="banner dark"><div><h3>기업 · 기관 광고기획</h3><p>캠페인 기획 300만 원부터 · 광고 운영 대행 매체비의 15%</p></div><a class="btn" href="#contact" data-need="campaign">기업 문의</a></div>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="in faq">
+      <div class="side"><h2>자주 묻는 질문.</h2><p>여기 없는 내용은<br>상담 신청에 적어 주세요.</p></div>
+      <div class="qa" id="qa"></div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="in">
+      <div class="head"><h2>계정 운영 팁.</h2><p>직접 해 보실 분을 위한 짧은 정리</p></div>
+      <div class="cards3">
+        <article class="card tip"><div class="cover"><small>시작</small><strong>첫 게시물 9개는<br>무엇으로 채울까</strong></div><ul><li>가게 소개 · 대표 메뉴 · 위치를 먼저</li><li>프로필 첫 줄에 영업시간</li><li>하이라이트는 3개 이내</li></ul></article>
+        <article class="card tip"><div class="cover"><small>꾸준함</small><strong>주 3회를 지키는<br>가장 쉬운 방법</strong></div><ul><li>월초에 주제 12개를 미리 적기</li><li>사진은 한 번에 몰아서 찍기</li><li>게시는 예약 기능으로</li></ul></article>
+        <article class="card tip"><div class="cover"><small>톤</small><strong>올릴 때마다 분위기가<br>달라진다면</strong></div><ul><li>쓰는 색을 2~3개로 줄이기</li><li>서체는 제목 하나, 본문 하나</li><li>사진 보정값을 하나로 고정</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="in split">
+      <div class="side"><h2>어떤 일이<br>필요하세요?</h2><p>전화 <a href="tel:01040693969">010-4069-3969</a><br>메일 <a href="mailto:uilmui@uilmui.com">uilmui@uilmui.com</a><br>아래 양식을 채우면 메일 앱에 내용이 담겨 열립니다. 보내기만 누르시면 됩니다.</p></div>
+      <form class="card form" id="form" onsubmit="return false">
+        <div class="purpose full" role="group" aria-label="문의 목적">
+          <button type="button" data-p="kids" aria-pressed="false">원아모집 체험 세트</button>
+          <button type="button" data-p="plan" aria-pressed="true">월 구독 상담</button>
+          <button type="button" data-p="project" aria-pressed="false">단건 견적</button>
+          <button type="button" data-p="campaign" aria-pressed="false">기업 광고기획</button>
+          <button type="button" data-p="etc" aria-pressed="false">그 밖의 문의</button>
+        </div>
+        <p class="sentence full">저는
+          <select id="biz" aria-label="업종"><option>어린이집</option><option>카페 · 베이커리</option><option>뷰티 · 헤어</option><option>필라테스 · 운동</option><option>숙박 · 여가</option><option>음식점</option><option>쇼핑몰</option><option>기업 · 기관</option><option>그 밖의 업종</option></select><span id="j1">를</span> 운영하고 있고,
+          <select id="need" aria-label="필요한 일"></select><span id="j2">이</span> 필요합니다.
+          예산은 <select id="budget" aria-label="예산"><option>월 300,000~500,000원</option><option>월 500,000~700,000원</option><option>월 700,000~1,000,000원</option><option>월 1,000,000~1,500,000원</option><option>월 1,500,000원~</option><option>미정</option></select>입니다.</p>
+        <label>이름 또는 상호<input id="nm" autocomplete="organization"></label>
+        <label>연락처<input id="ph" type="tel" autocomplete="tel"></label>
+        <label class="full">이메일<input id="em" type="email" autocomplete="email"></label>
+        <label class="full">더 알려주실 내용 (선택)<textarea id="memo" placeholder="지금 계정 상황, 원하는 시작 시기"></textarea></label>
+        <label class="agree"><input type="checkbox" id="ok"> 상담 답변을 위해 이름 · 연락처 · 이메일 · 문의 내용을 수집하고, 상담이 끝나면 14일 안에 지우는 데 동의합니다 (필수) · <a href="privacy.html" target="_blank" style="text-decoration:underline">개인정보 처리방침</a></label>
+        <button class="btn" type="button" id="make">메일로 문의 보내기</button>
+        <small>메일 앱이 열리지 않으면 아래 내용을 복사해 uilmui@uilmui.com으로 보내 주세요.</small>
+        <div class="out" id="out" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div><b>UILMUI</b>상호 주식회사 유일무이 · 대표 임용석<br>사업자등록번호 697-86-03969<br>통신판매업 신고번호 신고 진행 중<br>서울특별시 성동구 왕십리로 326, 6층 612호</div>
+    <div><b>연락</b>메일 <a href="mailto:uilmui@uilmui.com">uilmui@uilmui.com</a><br>전화 <a href="tel:01040693969">010-4069-3969</a></div>
+    <div><b>안내</b><a href="privacy.html" style="text-decoration:underline">개인정보 처리방침</a><br>이용 조건과 취소 · 환불은 계약서와 견적서에 적어 드립니다.</div>
+  </div>
+</footer>
+
+<script>
+{
+const won=n=>n.toLocaleString('ko-KR')+'원';
+/* 지난달 게시 기록 그림: 28칸 중 2칸만 채움 */
+document.getElementById('mgrid').innerHTML=Array.from({length:28},(_,i)=>`<i class="${[3,17].includes(i)?'on':''}">${i+1}</i>`).join('');
+
+/* 브랜드별 제작 사례 — 모두 포트폴리오용 가상 브랜드 */
+const ex=[
+ {k:'OHU',c:'헤어살롱',t:'오픈 홍보물 · 인스타그램',d:'포스터 · 피드 · 가격표 · 스토리',img:'ohu',n:6},
+ {k:'MUI',c:'스킨케어',t:'제품 런칭 인스타그램',d:'피드 9장 중 6장',img:'mui',n:6},
+ {k:'IUMLIU',c:'여성복',t:'시즌 룩북 인스타그램',d:'피드 12장 중 6장',img:'iumliu',n:6},
+ {k:'B&B',c:'베이커리',t:'오픈 홍보물 세트',d:'전단 · 카드뉴스 · 피드 · 메뉴판 · 스토리',img:'bnb',n:6},
+ {k:'MOOK',c:'한옥 스테이',t:'브랜드 웹사이트',d:'4페이지 · 객실 · 예약',img:'mook',n:4,w:1},
+ {k:'ARC',c:'필라테스',t:'브랜드 웹사이트',d:'4페이지 · 클래스 · 요금',img:'arc',n:4,w:1},
+ {k:'Grenat',c:'와인바',t:'브랜드 웹사이트',d:'4페이지 · 메뉴 · 예약',img:'grenat',n:4,w:1},
+ {k:'NOTCH',c:'테일러숍',t:'광고 영상 15초',d:'가로 16:9 · 세로 9:16',film:1}];
+const tabs=document.getElementById('tabs'),board=document.getElementById('board');
+function show(i){
+ const e=ex[i];
+ const body=e.film?`<video src="img/notch.mp4" poster="img/notch.jpg" controls muted playsinline preload="metadata" aria-label="NOTCH 광고 영상 15초"></video><div class="grid f3">${[1,2,3].map(n=>`<button type="button" data-src="img/notch-f${n}.jpg"><img src="img/notch-f${n}.jpg" alt="NOTCH 장면 ${n}" loading="lazy"></button>`).join('')}</div>`
+  :`<div class="grid${e.w?' w2':''}">${Array.from({length:e.n},(_,j)=>`<button type="button" data-src="img/${e.img}-${j+1}.jpg"><img src="img/${e.img}-${j+1}.jpg" alt="${e.k} ${e.t} ${j+1}" loading="lazy"></button>`).join('')}</div>`;
+ board.innerHTML=`<div class="bh"><div><h3>${e.k}</h3><p>${e.c} · ${e.t}</p></div><div class="sum">${e.d}</div></div>${body}<p class="cap">포트폴리오용 가상 브랜드입니다. 사진은 AI로 만든 연출 이미지입니다.</p>`;
+ board.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>open_(b.dataset.src,b.querySelector('img').alt));
+ [...tabs.querySelectorAll('button')].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+}
+tabs.innerHTML=ex.map(e=>`<button role="tab" type="button">${e.k}<span class="c">${e.c}</span></button>`).join('')+'<small>모두 가상 브랜드</small>';
+tabs.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=ev=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[ev.key];if(m){ev.preventDefault();const n=(i+m+ex.length)%ex.length;show(n);tabs.querySelectorAll('button')[n].focus()}}});
+const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<button type="button" aria-label="닫기">✕</button><img alt="">';document.body.appendChild(lb);
+lb.querySelector('button').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
+function open_(src,alt){const im=lb.querySelector('img');im.src=src;im.alt=alt;lb.showModal()}
+show(0);
+
+/* 요금 */
+const SETUP=300000;
+const tiers=[
+ {k:'Basic',who:'혼자 운영하는 가게',list:330000,launch:280000,inc:[['월 작업량','10건 · 종류 자유'],['월간 기획','포함'],['수정','건당 2회']]},
+ {k:'Standard',who:'직원이 있는 가게',list:590000,launch:490000,rec:1,inc:[['월 작업량','20건 · 종류 자유'],['문구 작성 · 예약 업로드','포함'],['월간 리포트','포함'],['수정','건당 2회']]},
+ {k:'Premium',who:'일이 많거나 매장이 여러 곳',list:1090000,launch:910000,inc:[['월 작업량','40건 · 종류 자유'],['Standard 전부','포함'],['광고 소재 운영','광고비 별도'],['월 1회 미팅','포함']]}];
+let term=0;
+function render(){
+ document.getElementById('tiers').innerHTML=tiers.map(t=>{
+  const cut=Math.round(t.list*({6:0.05,12:0.1}[term]||0)),p=t.launch-cut,after=t.list-cut;
+  const was=`출시 기념가 · 처음 3개월<br>4개월째부터 ${won(after)}`;
+  return `<article class="card tier${t.rec?' rec':''}"><header><h3>${t.k}</h3>${t.rec?'<span class="badge">추천</span>':''}</header><p class="who">${t.who}</p><div class="price">${won(p)}<small>/ 월</small></div><div class="was">${was}</div><ul>${t.inc.map(i=>`<li>${i[0]}<span>${i[1]}</span></li>`).join('')}</ul><a class="btn" href="#contact" data-need="plan">${t.k} 상담하기</a></article>`}).join('');
+ document.getElementById('termnote').textContent=(term===12?`12개월 약정 · 정가의 10% 추가 할인 · 셋업비 ${won(SETUP)} 면제`:term===6?`6개월 약정 · 정가의 5% 추가 할인 · 셋업비 ${won(SETUP)} 별도`:`약정 없음 · 언제든 해지 · 셋업비 ${won(SETUP)} 별도`)+' · 출시 기념가는 선착순 10곳';
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.term===term));
+ const t=tiers[1],diff=Math.round(t.list*0.1);
+ document.getElementById('calc').innerHTML=`<span>예시: Standard 12개월 약정, 4개월 이용 후 해지</span><span></span><span>받은 월 할인 (${won(t.list)} − ${won(t.list-diff)}) × 4</span><span>${won(diff*4)}</span><span>면제받은 셋업비</span><span>${won(SETUP)}</span><span class="s">돌려받는 금액</span><span class="s">${won(diff*4+SETUP)}</span>`;
+ bindNeed();
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{term=+b.dataset.term;render()});
+
+/* 질문 */
+const faqs=[["팔로워나 매출을 보장하나요?","보장하지 않습니다. 매달 무엇을 올렸고 반응이 어땠는지 리포트로 보여드리고, 다음 달 계획에 반영합니다."],["콘텐츠 기획도 같이 해 주나요?","네. 모든 요금제에 월간 기획이 들어 있습니다. 월초에 주제와 일정을 보내 드리고, 승인받은 뒤 만듭니다."],["수정은 몇 번까지 되나요?","건당 2회입니다. 오타와 작업 실수는 횟수와 상관없이 고칩니다."],["남은 건은 어떻게 되나요?","다음 달까지 넘어가고, 그 뒤에는 사라집니다."],["진행 상황은 어떻게 확인하나요?","월초 계획, 제작 시안, 월말 리포트를 차례로 보내 드립니다."],["계약 기간과 해지는 어떻게 되나요?","약정 없음 · 6개월 · 12개월 약정 중에 고릅니다. 약정 중 해지는 위 '약정 중간에 그만둘 때'를 따릅니다."]];
+document.getElementById('qa').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* 문의: 목적 버튼 + 빈칸 고르는 문장 */
+const needs={kids:['원아모집 체험 세트'],plan:['콘텐츠 월 구독'],project:['상세페이지','오픈 · 프로모션 세트','광고 영상','브랜드 아이덴티티','웹사이트'],campaign:['캠페인 기획','광고 운영 대행','연간 파트너'],etc:['그 밖의 일']};
+const labels={kids:'원아모집 체험 세트',plan:'월 구독 상담',project:'단건 견적',campaign:'기업 광고기획',etc:'그 밖의 문의'};
+let purpose='plan';
+const fit=sel=>{const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit';sel.parentNode.appendChild(m);m.textContent=sel.options[sel.selectedIndex]?.text||'';sel.style.width=`calc(${m.offsetWidth}px + 1.3em)`;m.remove()};
+const jong=t=>{const c=t.trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28>0:false};
+const fitAll=()=>{document.querySelectorAll('.sentence select').forEach(fit);const b=document.getElementById('biz').value,n=document.getElementById('need').value;document.getElementById('j1').textContent=jong(b)?'을':'를';document.getElementById('j2').textContent=jong(n)?'이':'가'};
+function setPurpose(p){purpose=p;document.querySelectorAll('.purpose button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));document.getElementById('need').innerHTML=needs[p].map(n=>`<option>${n}</option>`).join('');if(p==='campaign')document.getElementById('biz').value='기업 · 기관';if(p==='kids')document.getElementById('biz').value='어린이집';fitAll()}
+document.querySelectorAll('.purpose button').forEach(b=>b.onclick=()=>setPurpose(b.dataset.p));
+document.querySelectorAll('.sentence select').forEach(x=>x.addEventListener('change',fitAll));
+function bindNeed(){document.querySelectorAll('[data-need]').forEach(a=>a.onclick=()=>setPurpose(a.dataset.need))}
+render();setPurpose('plan');document.fonts&&document.fonts.ready.then(fitAll);
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('make').onclick=()=>{
+ const o=document.getElementById('out');
+ if(!document.getElementById('ok').checked){o.textContent='개인정보 수집 · 이용에 동의해야 문의를 보낼 수 있습니다.';o.classList.add('on');return}
+ o.textContent=`[${labels[purpose]}]\n저는 ${v('biz')}${jong(v('biz'))?'을':'를'} 운영하고 있고, ${v('need')}${jong(v('need'))?'이':'가'} 필요합니다. 예산은 ${v('budget')}입니다.\n\n이름 또는 상호: ${v('nm')||'—'}\n연락처: ${v('ph')||'—'}\n이메일: ${v('em')||'—'}${v('memo')?'\n\n'+v('memo'):''}`;o.classList.add('on');
+ location.href='mailto:uilmui@uilmui.com?subject='+encodeURIComponent('[유일무이 문의] '+labels[purpose]+' · '+(v('nm')||''))+'&body='+encodeURIComponent(o.textContent);
+};
+}
+</script>
+</body>
+</html>
