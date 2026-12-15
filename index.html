@@ -492,18 +492,18 @@ show(0);
 /* 요금 */
 const SETUP=300000;
 const tiers=[
- {k:'Basic',who:'혼자 운영하는 가게',list:330000,launch:280000,inc:[['월 작업량','10건 · 종류 자유'],['월간 기획','포함'],['수정','건당 2회']]},
- {k:'Standard',who:'직원이 있는 가게',list:590000,launch:490000,rec:1,inc:[['월 작업량','20건 · 종류 자유'],['문구 작성 · 예약 업로드','포함'],['월간 리포트','포함'],['수정','건당 2회']]},
- {k:'Premium',who:'일이 많거나 매장이 여러 곳',list:1090000,launch:910000,inc:[['월 작업량','40건 · 종류 자유'],['Standard 전부','포함'],['광고 소재 운영','광고비 별도'],['월 1회 미팅','포함']]}];
+ {k:'Basic',who:'혼자 운영하는 가게',list:330000,launch:280000,d:{6:30000,12:50000},inc:[['월 작업량','10건 · 종류 자유'],['월간 기획','포함'],['수정','건당 2회']]},
+ {k:'Standard',who:'직원이 있는 가게',list:590000,launch:490000,d:{6:50000,12:100000},rec:1,inc:[['월 작업량','20건 · 종류 자유'],['문구 작성 · 예약 업로드','포함'],['월간 리포트','포함'],['수정','건당 2회']]},
+ {k:'Premium',who:'일이 많거나 매장이 여러 곳',list:1090000,launch:910000,d:{6:100000,12:200000},inc:[['월 작업량','40건 · 종류 자유'],['Standard 전부','포함'],['광고 소재 운영','광고비 별도'],['월 1회 미팅','포함']]}];
 let term=0;
 function render(){
  document.getElementById('tiers').innerHTML=tiers.map(t=>{
-  const cut=Math.round(t.list*({6:0.05,12:0.1}[term]||0)),p=t.launch-cut,after=t.list-cut;
+  const cut=(t.d[term]||0),p=t.launch-cut,after=t.list-cut;
   const was=`출시 기념가 · 처음 3개월<br>4개월째부터 ${won(after)}`;
   return `<article class="card tier${t.rec?' rec':''}"><header><h3>${t.k}</h3>${t.rec?'<span class="badge">추천</span>':''}</header><p class="who">${t.who}</p><div class="price">${won(p)}<small>/ 월</small></div><div class="was">${was}</div><ul>${t.inc.map(i=>`<li>${i[0]}<span>${i[1]}</span></li>`).join('')}</ul><a class="btn" href="#contact" data-need="plan">${t.k} 상담하기</a></article>`}).join('');
- document.getElementById('termnote').textContent=(term===12?`12개월 약정 · 정가의 10% 추가 할인 · 셋업비 ${won(SETUP)} 면제`:term===6?`6개월 약정 · 정가의 5% 추가 할인 · 셋업비 ${won(SETUP)} 별도`:`약정 없음 · 언제든 해지 · 셋업비 ${won(SETUP)} 별도`)+' · 출시 기념가는 선착순 10곳';
+ document.getElementById('termnote').textContent=(term===12?`12개월 약정 · 매달 정액 할인 · 셋업비 ${won(SETUP)} 면제`:term===6?`6개월 약정 · 매달 정액 할인 · 셋업비 ${won(SETUP)} 별도`:`약정 없음 · 언제든 해지 · 셋업비 ${won(SETUP)} 별도`)+' · 출시 기념가는 선착순 10곳';
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.term===term));
- const t=tiers[1],diff=Math.round(t.list*0.1);
+ const t=tiers[1],diff=t.d[12];
  document.getElementById('calc').innerHTML=`<span>예시: Standard 12개월 약정, 4개월 이용 후 해지</span><span></span><span>받은 월 할인 (${won(t.list)} − ${won(t.list-diff)}) × 4</span><span>${won(diff*4)}</span><span>면제받은 셋업비</span><span>${won(SETUP)}</span><span class="s">돌려받는 금액</span><span class="s">${won(diff*4+SETUP)}</span>`;
  bindNeed();
 }
