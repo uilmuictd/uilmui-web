@@ -91,8 +91,9 @@ h1,h2,h3,p{margin:0}
 .qt button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:18px}
 .qt span{min-width:28px;text-align:center;font-weight:700}
 .quote{margin-top:28px;border-top:1px solid var(--line)}
-.quote div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
-.quote span{color:var(--sub);font-size:14px}
+.quote div{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:12px 0}
+.quote span{color:var(--sub);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.quote div{grid-template-columns:minmax(0,1fr) auto}.quote span{grid-column:1;grid-row:2;text-align:left}.quote .btn{grid-row:1/3;grid-column:2}}
 </style>
 <section class="sec wrap" aria-labelledby="h-one">
 <h2 id="h-one">단건 작업</h2>
