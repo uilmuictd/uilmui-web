@@ -119,6 +119,11 @@ h1,h2,h3,p{margin:0}
 .line .n{font-weight:700}
 .line .d{font-size:13px;color:var(--sub);grid-column:1}
 .line .p{font-weight:700;text-align:right}
+.tp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 2px}
+.tp button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 6px;min-height:52px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.tp button b{font-size:13px}.tp button small{font-size:11.5px;color:var(--sub)}
+.tp button[aria-pressed=true]{border:2px solid var(--blue);background:light-dark(#eef2ff,#1b2347)}
+.tp button[aria-pressed=true] small{color:var(--blue);font-weight:600}
 .line .rm{grid-column:2;justify-self:end;border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;min-height:32px}
 .empty{color:var(--sub);text-align:center;padding:60px 0}
 .sum{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px}
@@ -317,9 +322,10 @@ function lines(){
 let code=null;const CODES={};
 function totals(L){const s=L.filter(l=>!l.later).reduce((a,l)=>a+l.p,0),dc=code?Math.round(s*CODES[code].r/10)*10:0,v=Math.round((s-dc)*.1);return{s,dc,v,t:s-dc+v}}
 function sumHTML(T,btn){const S=lines().find(l=>l.later);return `${S?`<div style="background:var(--band);border-radius:10px;padding:10px 12px;display:block;font-size:13px"><b>월 구독은 상담 후 결제</b><br><span style="color:var(--sub)">지금 결제 금액에는 들어가지 않습니다. 주문하시면 담당자가 연락드려 계약서를 쓰고 첫 달 요금을 안내합니다.</span></div>`:''}<div><span>단건 상품 금액</span><span>${won(T.s)}</span></div><div><span>할인${code?' ('+CODES[code].n+')':''}</span><span style="color:var(--blue)">${T.dc?'−'+won(T.dc):'0원'}</span></div><div><span>부가세 (10%)</span><span>${won(T.v)}</span></div><div class="t"><span>결제 금액</span><span>${won(T.t)}</span></div>${btn||''}`}
+function termPick(){const t=tiers[sub.i];return `<div class="tp" role="group" aria-label="약정 기간 바꾸기">${[0,6,12].map(m=>{const c=t.d[m]||0;return `<button type="button" data-tp="${m}" aria-pressed="${sub.term===m}"><b>${m?m+'개월 약정':'약정 없음'}</b><small>${c?'매달 −'+won(c):'할인 없음'}${m===12?' · 셋업비 면제':''}</small></button>`}).join('')}</div>`}
 function renderCart(){
  const L=lines();
- $('lines').innerHTML=L.length?L.map(l=>`<div class="line"><span class="n">${l.n}</span><span class="p">${l.later?'월 '+won(l.p):won(l.p)}</span><span class="d">${l.d}</span><button class="rm" data-rm="${l.key}">빼기</button></div>`).join(''):'<p class="empty">장바구니가 비어 있습니다.<br>구독이나 단건 작업을 담아 주세요.</p>';
+ $('lines').innerHTML=L.length?L.map(l=>`<div class="line"><span class="n">${l.n}</span><span class="p">${l.later?'월 '+won(l.p):won(l.p)}</span><span class="d">${l.d}</span>${l.key==='sub'?termPick():''}<button class="rm" data-rm="${l.key}">빼기</button></div>`).join(''):'<p class="empty">장바구니가 비어 있습니다.<br>구독이나 단건 작업을 담아 주세요.</p>';
  $('sum').innerHTML=L.length?sumHTML(totals(L),`<button class="btn blue" id="toCheckout">주문하기</button><small>회원가입 없이 비회원으로 주문합니다. 무엇을 골라야 할지 모르겠다면 먼저 상담을 신청해 주세요.</small>`):'';
  const tc=$('toCheckout');if(tc)tc.onclick=()=>{closeCart();show('checkout')};
 }
@@ -348,6 +354,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.add){cart[b.dataset.add]=1;upd();openCart();return}
  if(b.dataset.inc){const it=items.find(x=>x.id===b.dataset.inc);cart[it.id]=Math.min(it.max,cart[it.id]+1);upd();return}
  if(b.dataset.dec){const id=b.dataset.dec;cart[id]--;if(!cart[id])delete cart[id];upd();return}
+ if(b.dataset.tp!==undefined){sub.term=+b.dataset.tp;term=sub.term;upd();return}
  if(b.dataset.rm){if(b.dataset.rm==='sub')sub=null;else delete cart[b.dataset.rm];upd();if(!lines().length&&$('checkout').classList.contains('on'))show('shop');return}
  if(b.dataset.sub!==undefined){sub={i:+b.dataset.sub,term};upd();openCart();return}
  
