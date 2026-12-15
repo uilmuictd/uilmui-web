@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문하기 · 주식회사 유일무이</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="유일무이 월 구독과 단건 작업을 장바구니에 담아 주문하는 페이지입니다. 회원가입 없이 주문하고, 월 구독은 상담 후 계약합니다.">
+<style>@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format('woff2')}@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(fonts/Pretendard-SemiBold.woff2) format('woff2')}@font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(fonts/Pretendard-Bold.woff2) format('woff2')}@font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(fonts/Pretendard-ExtraBold.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#111,#f2f3f5);--sub:light-dark(#5f646d,#a7acb5);--line:light-dark(#e6e7ea,#2a2d33);--band:light-dark(#f4f5f7,#181a1f);--blue:light-dark(#2443D6,#7f97ff);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.demo{background:var(--band);font-size:13px;color:var(--sub);text-align:center;padding:8px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.consult{background:var(--ink);color:var(--bg)}.consult .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}.consult b{font-size:18px}.consult p{color:light-dark(#c9ccd2,#3b3f46);font-size:14px;margin-top:4px}.consult .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}</style>
+<section class="consult"><div class="wrap"><div><b>유일무이는 상담으로 시작합니다</b><p>가게 상황과 필요한 일을 먼저 듣고, 맞는 구성과 일정을 정해 드립니다. 월 구독도 장바구니에 담을 수 있고, 계약과 결제는 상담 뒤에 합니다. 가격이 정해진 단건 작업은 주문을 확인한 뒤 바로 결제 안내를 드립니다.</p></div><a class="btn" href="index.html#contact">무료 상담 신청</a></div></section>
+
+<style>
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.04em}
+.cartbtn{position:relative;background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700}
+.cartbtn b{background:var(--blue);color:var(--on);border-radius:99px;font-size:12px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.topnav{display:flex;gap:8px;align-items:center}
+.topnav a{color:var(--sub);font-size:14px}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" style="color:inherit;text-decoration:none">UILMUI</a>
+<div class="topnav"><a href="index.html">홈으로</a><button class="cartbtn" id="openCart" aria-label="장바구니 열기">장바구니 <b id="count">0</b></button></div>
+</div></header>
+
+<main id="shop">
+<style>
+.sec{padding:48px 0 8px}
+.sec h2{font-size:30px;letter-spacing:-.03em;line-height:1.15}
+.sec .lead{color:var(--sub);margin-top:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:20px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;padding:0 16px;cursor:pointer;font-weight:600;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tier.rec{border:2px solid var(--blue)}
+.tier h3{font-size:22px}
+.who{color:var(--sub);font-size:14px}
+.price{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.price small{font-size:14px;font-weight:500;color:var(--sub)}
+.was{font-size:13px;color:var(--sub)}
+.tier ul{list-style:none;padding:0;margin:4px 0 8px;font-size:14px}
+.tier li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:7px 0}
+.tier .btn{margin-top:auto}
+.note{font-size:13px;color:var(--sub);margin-top:12px}
+.dc{font-size:14px;font-weight:700;color:var(--blue)}
+.bd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;background:var(--band);border-radius:10px;padding:12px 14px}
+.bd span:nth-child(even){text-align:right}
+.bd .m{color:var(--blue);font-weight:600}
+.bd .s{font-weight:800;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+</style>
+<section class="sec wrap" aria-labelledby="h-sub">
+<h2 id="h-sub">월 구독</h2>
+<p class="lead">약정 기간을 고르고 장바구니에 담으세요. 월 구독은 주문 뒤 상담으로 계약서를 쓰고, 그때 첫 달 요금을 결제합니다.</p>
+<div class="seg" role="group" aria-label="약정 기간">
+<button data-term="0" aria-pressed="true">약정 없음</button><button data-term="6" aria-pressed="false">6개월 약정</button><button data-term="12" aria-pressed="false">12개월 약정</button>
+</div>
+<div class="tiers" id="tiers"></div>
+<p class="note" id="termnote"></p>
+</section>
+
+<style>
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.item{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.item .tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--blue);background:light-dark(#eaf0ff,#1b2347);border-radius:6px;padding:2px 8px}
+.item h3{font-size:18px}
+.item p{font-size:14px;color:var(--sub)}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.item .amt{font-weight:800;font-size:20px}
+.qt{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.qt button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:18px}
+.qt span{min-width:28px;text-align:center;font-weight:700}
+.quote{margin-top:28px;border-top:1px solid var(--line)}
+.quote div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.quote span{color:var(--sub);font-size:14px}
+</style>
+<section class="sec wrap" aria-labelledby="h-one">
+<h2 id="h-one">단건 작업</h2>
+<p class="lead">가격이 정해진 작업은 바로 담아 결제할 수 있습니다. 결제 뒤 담당자가 연락드려 필요한 자료와 일정을 함께 정합니다.</p>
+<div class="items" id="items"></div>
+<h3 style="margin-top:36px;font-size:18px">범위에 따라 가격이 달라지는 작업</h3>
+<p class="lead" style="font-size:14px">상담으로 범위를 정하고 견적서를 보내 드립니다.</p>
+<div class="quote" id="quote"></div>
+</section>
+<div style="height:120px"></div>
+</main>
+
+<style>
+.drawer{position:fixed;inset:0;display:none;z-index:20}
+.drawer.on{display:block}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.panel header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.panel header h2{font-size:20px}
+.x{width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer}
+.lines{flex:1;overflow:auto;padding:8px 20px}
+.line{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.line .n{font-weight:700}
+.line .d{font-size:13px;color:var(--sub);grid-column:1}
+.line .p{font-weight:700;text-align:right}
+.line .rm{grid-column:2;justify-self:end;border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;min-height:32px}
+.empty{color:var(--sub);text-align:center;padding:60px 0}
+.sum{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px}
+.sum div{display:flex;justify-content:space-between}
+.sum .t{font-size:18px;font-weight:800;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.sum .btn{margin-top:10px;width:100%}
+.sum small{color:var(--sub)}
+</style>
+<style>
+.fab{position:fixed;right:24px;bottom:24px;z-index:15;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 12px 10px 20px;min-height:56px;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;text-align:left;transition:transform .2s}
+.fab:hover{transform:translateY(-2px)}
+.fab .c{display:grid;line-height:1.3}
+.fab .c small{font-size:12px;opacity:.75}
+.fab .c b{font-size:16px}
+.fab .go{background:var(--blue);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.fab .num{background:#fff;color:#111;border-radius:99px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;padding:0 7px}
+.fab.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.06)}}
+.fab[hidden]{display:none}
+@media(max-width:600px){.fab{left:12px;right:12px;bottom:12px;border-radius:16px;justify-content:space-between}}
+</style>
+<button class="fab" id="fab" aria-label="장바구니 열기"><span class="num" id="fabN">0</span><span class="c"><small id="fabL">장바구니가 비어 있습니다</small><b id="fabT">0원</b></span><span class="go">장바구니 보기</span></button>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+<div class="dim" id="dim"></div>
+<div class="panel">
+<header><h2 id="cartTitle">장바구니</h2><button class="x" id="closeCart" aria-label="닫기">×</button></header>
+<div class="lines" id="lines"></div>
+<div class="sum" id="sum"></div>
+</div>
+</div>
+
+<style>
+.page{display:none;padding:40px 0 80px}
+.page.on{display:block}
+.co{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.co{grid-template-columns:1fr}}
+.co h2{font-size:28px;letter-spacing:-.03em;margin-bottom:20px}
+.box{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.box h3{font-size:17px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:16px}
+.tabs button{min-height:44px;border:0;border-radius:9px;background:none;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.f{grid-template-columns:1fr}}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f label.w{grid-column:1/-1}
+.f input,.f select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.f .err{color:light-dark(#c0262d,#ff8a8f);font-size:13px;font-weight:500;min-height:0}
+.hint{font-size:13px;color:var(--sub);margin-top:10px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pay label{border:1px solid var(--line);border-radius:10px;min-height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer;font-weight:600}
+.pay input{width:18px;height:18px;accent-color:var(--blue)}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex:none}
+.agree .all{font-weight:800;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
+.agree a{color:var(--sub)}
+.side{position:sticky;top:84px}
+.seller{font-size:12px;color:var(--sub);line-height:1.7;margin-top:14px}
+.back{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+</style>
+<section class="page wrap" id="checkout" aria-labelledby="coTitle">
+<button class="back" id="backShop">← 계속 둘러보기</button>
+<div class="co">
+<div>
+<h2 id="coTitle">주문서</h2>
+<p class="hint" style="margin:-8px 0 16px">회원가입 없이 비회원으로 주문합니다.</p>
+
+
+<form id="guestForm" novalidate>
+<input id="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="box" id="guestBox">
+<h3>주문하시는 분 (비회원)</h3>
+<div class="f">
+<label>상호 · 기관명<input id="g_biz" autocomplete="organization" placeholder="천진어린이집"></label>
+<label>사업자등록번호 <span style="font-weight:400;color:var(--sub)">(세금계산서용, 선택)</span><input id="g_bno" inputmode="numeric" placeholder="000-00-00000"></label>
+<label>담당자 이름<input id="g_name" autocomplete="name" required><span class="err" id="e_name"></span></label>
+<label>휴대폰 번호<input id="g_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required><span class="err" id="e_tel"></span></label>
+<label class="w">이메일 <span style="font-weight:400;color:var(--sub)">(주문 확인과 세금계산서를 보내 드립니다)</span><input id="g_mail" type="email" autocomplete="email" required><span class="err" id="e_mail"></span></label>
+</div>
+<p class="hint">주문 확인과 결제 안내는 적어 주신 연락처와 이메일로 드립니다.</p>
+</div>
+
+<div class="box">
+<h3>요청 사항 <span style="font-weight:400;color:var(--sub);font-size:14px">(선택)</span></h3>
+<div class="f"><label class="w" style="font-weight:400"><span class="sr" style="position:absolute;left:-9999px">요청 사항</span><input id="g_memo" placeholder="예: 원 로고 파일은 메일로 보내겠습니다"></label></div>
+</div>
+
+<div class="box">
+<h3>결제 방법</h3>
+<div class="pay"><label><input type="radio" name="pay" value="계좌이체" checked> 계좌이체 (세금계산서 발행)</label></div>
+<p class="hint" id="payhint"></p>
+</div>
+
+<div class="box agree">
+<label class="all"><input type="checkbox" id="a_all"> 아래 내용을 모두 확인하고 동의합니다</label>
+<label><input type="checkbox" class="a" id="a1"> <span>(필수) 주문 상품의 내용, 가격, 결제 금액을 확인했습니다</span></label>
+<label><input type="checkbox" class="a" id="a2"> <span>(필수) <a href="terms.html" target="_blank">이용약관</a>에 동의합니다</span></label>
+<label><input type="checkbox" class="a" id="a3"> <span>(필수) <a href="refund.html" target="_blank">취소 · 환불 규정</a>을 확인했습니다</span></label>
+<label><input type="checkbox" class="a" id="a4"> <span>(필수) 주문 처리를 위한 개인정보 수집 · 이용(담당자 이름, 휴대폰, 이메일. 거래 기록은 법정 기간 5년 보관)에 동의합니다 · <a href="privacy.html" target="_blank">개인정보 처리방침</a></span></label>
+<span class="err" id="e_agree" style="color:light-dark(#c0262d,#ff8a8f);font-size:13px"></span>
+</div>
+</div>
+
+<aside class="side">
+<div class="box" style="margin:0">
+<h3>주문 상품</h3>
+<div id="coLines"></div>
+<div style="display:flex;gap:8px;margin-top:12px"><label style="flex:1;display:grid;gap:4px;font-size:13px;font-weight:600">할인 코드<input id="codeIn" placeholder="있으면 입력" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px"></label><button type="button" class="btn ghost" id="codeBtn" style="align-self:end">적용</button></div><p class="hint" id="codeMsg" style="margin-top:6px"></p>
+<div class="sum" id="coSum" style="padding:12px 0 0;border:0"></div>
+<button class="btn blue" type="submit" id="payBtn" style="width:100%;margin-top:14px">결제하기</button>
+<p class="seller">주식회사 유일무이 · 대표 임용석 · 사업자등록번호 697-86-03969<br>통신판매업 신고번호 신고 진행 중<br>서울특별시 성동구 왕십리로 326, 6층 612호 · 010-4069-3969</p>
+</div>
+</aside>
+</div>
+</form>
+</section>
+
+<style>
+.done{max-width:560px;margin:0 auto;text-align:center}
+.done h2{font-size:30px;letter-spacing:-.03em;margin:10px 0 8px}
+.done .no{font-size:22px;font-weight:800;color:var(--blue);margin:16px 0}
+.done table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:18px 0}
+.done td{border-top:1px solid var(--line);padding:9px 4px}
+.done td:last-child{text-align:right;font-weight:700}
+</style>
+<section class="page wrap" id="done"><div class="done">
+<h2>주문 요청이 접수되었습니다</h2>
+<p>영업일 하루 안에 담당자가 연락드려 주문을 확인하고 결제 방법을 안내해 드립니다. 자료와 일정은 그때 함께 정하고, 작업은 결제 확인 뒤 시작합니다.</p>
+<p class="no" id="orderNo"></p>
+<table id="doneTable"></table>
+<p class="hint">문의할 때 이 주문번호를 알려 주세요. 010-4069-3969 · uilmui@uilmui.com</p>
+<button class="btn ghost" id="goShop" style="margin-top:18px">처음으로</button>
+</div></section>
+
+
+<script>
+{
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SETUP=300000;
+const tiers=[
+ {k:'Basic',who:'혼자 운영하는 가게',list:330000,launch:280000,d:{6:30000,12:50000},n:'월 10건'},
+ {k:'Standard',who:'직원이 있는 가게',list:590000,launch:490000,d:{6:50000,12:100000},n:'월 20건 · 문구 · 예약 업로드 · 리포트',rec:1},
+ {k:'Premium',who:'일이 많거나 매장이 여러 곳',list:1090000,launch:910000,d:{6:100000,12:200000},n:'월 40건 · 광고 소재 운영 · 월 1회 미팅'}];
+const items=[
+ {id:'trial',tag:'어린이집 · 12월 31일까지',t:'원아모집 체험 세트',d:'포스터 · 전단 · 피드 4장 · 스토리 2장, 계약 후 3일 안에 납품',p:150000,max:1},
+ {id:'kidsset',tag:'어린이집',t:'원아모집 세트',d:'포스터 · 전단 · 현수막 · 피드 세트',p:390000,max:1},
+ {id:'letter',tag:'어린이집',t:'가정통신문 템플릿',d:'원 디자인으로 계속 쓰는 통신문 틀',p:290000,max:1},
+ {id:'one',tag:'누구나',t:'콘텐츠 1건',d:'피드 · 카드뉴스 1장, 수정 2회',p:50000,max:20},
+ {id:'extra',tag:'구독 중인 고객',t:'추가 작업 1건',d:'월 작업량을 넘는 작업',p:40000,max:20}];
+const quotes=[['상세페이지','600,000원부터'],['오픈 · 프로모션 세트','500,000원부터'],['광고 영상 15초','800,000원부터'],['브랜드 아이덴티티','1,200,000원부터'],['웹사이트','1,500,000원부터']];
+
+let term=0,sub=null,cart={};const KEY='uilmui_cart';
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){sub=v.sub||null;cart=v.cart||{};if(typeof v.term==='number')term=v.term}}catch(_){}
+const $=id=>document.getElementById(id);
+const subPrice=t=>t.launch-(t.d[term]||0);
+
+function renderShop(){
+ $('tiers').innerHTML=tiers.map((t,i)=>{const cut=t.d[term]||0,ln=t.list-t.launch;return `<article class="tier${t.rec?' rec':''}"><h3>${t.k}</h3><p class="who">${t.who}</p><div class="price">${won(subPrice(t))}<small> / 월</small></div><div class="was">출시 기념가 · 처음 3개월, 4개월째부터 ${won(t.list-cut)}</div><p class="dc">${cut?`약정 할인 매달 −${won(cut)} · `:''}셋업비 ${term===12?'면제':won(SETUP)}</p><ul><li>포함<span>${t.n}</span></li></ul><button class="btn${sub&&sub.i===i&&sub.term===term?' ghost':''}" data-sub="${i}">${sub&&sub.i===i&&sub.term===term?'담겨 있음':'장바구니 담기'}</button></article>`}).join('');
+ $('termnote').textContent='부가세 별도 · 출시 기념 할인은 선착순 10곳 · 약정 중간에 그만두면 받은 약정 할인과 면제받은 셋업비만 정산합니다(위약금 없음)';
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.term===term));
+ $('items').innerHTML=items.map(it=>{const q=cart[it.id]||0;return `<article class="item"><span class="tag">${it.tag}</span><h3>${it.t}</h3><p>${it.d}</p><div class="row"><span class="amt">${won(it.p)}</span>${q&&it.max>1?`<div class="qt"><button data-dec="${it.id}" aria-label="${it.t} 하나 빼기">−</button><span>${q}</span><button data-inc="${it.id}" aria-label="${it.t} 하나 더">+</button></div>`:`<button class="btn${q?' ghost':''}" data-add="${it.id}">${q?'담겨 있음':'담기'}</button>`}</div></article>`}).join('');
+ $('quote').innerHTML=quotes.map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span><a class="btn ghost" href="index.html#contact">견적 받기</a></div>`).join('');
+ $('count').textContent=(sub?1:0)+Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function lines(){
+ const L=[];
+ if(sub){const t=tiers[sub.i],cut=t.d[sub.term]||0,p=t.launch-cut;L.push({key:'sub',later:1,n:`${t.k} 월 구독 · ${sub.term?sub.term+'개월 약정':'약정 없음'}`,d:`처음 3개월 월 ${won(p)} (출시 기념 −${won(t.list-t.launch)}${cut?`, 약정 −${won(cut)}`:''}) · 4개월째부터 ${won(t.list-cut)} · 셋업비 ${sub.term===12?'면제':won(SETUP)}`,p});}
+  for(const id in cart){const it=items.find(x=>x.id===id);if(!it){delete cart[id];continue}L.push({key:id,n:it.t+(cart[id]>1?` × ${cart[id]}`:''),d:it.d,p:it.p*cart[id]});}
+ return L;
+}
+let code=null;const CODES={};
+function totals(L){const s=L.filter(l=>!l.later).reduce((a,l)=>a+l.p,0),dc=code?Math.round(s*CODES[code].r/10)*10:0,v=Math.round((s-dc)*.1);return{s,dc,v,t:s-dc+v}}
+function sumHTML(T,btn){const S=lines().find(l=>l.later);return `${S?`<div style="background:var(--band);border-radius:10px;padding:10px 12px;display:block;font-size:13px"><b>월 구독은 상담 후 결제</b><br><span style="color:var(--sub)">지금 결제 금액에는 들어가지 않습니다. 주문하시면 담당자가 연락드려 계약서를 쓰고 첫 달 요금을 안내합니다.</span></div>`:''}<div><span>단건 상품 금액</span><span>${won(T.s)}</span></div><div><span>할인${code?' ('+CODES[code].n+')':''}</span><span style="color:var(--blue)">${T.dc?'−'+won(T.dc):'0원'}</span></div><div><span>부가세 (10%)</span><span>${won(T.v)}</span></div><div class="t"><span>결제 금액</span><span>${won(T.t)}</span></div>${btn||''}`}
+function renderCart(){
+ const L=lines();
+ $('lines').innerHTML=L.length?L.map(l=>`<div class="line"><span class="n">${l.n}</span><span class="p">${l.later?'월 '+won(l.p):won(l.p)}</span><span class="d">${l.d}</span><button class="rm" data-rm="${l.key}">빼기</button></div>`).join(''):'<p class="empty">장바구니가 비어 있습니다.<br>구독이나 단건 작업을 담아 주세요.</p>';
+ $('sum').innerHTML=L.length?sumHTML(totals(L),`<button class="btn blue" id="toCheckout">주문하기</button><small>회원가입 없이 비회원으로 주문합니다. 무엇을 골라야 할지 모르겠다면 먼저 상담을 신청해 주세요.</small>`):'';
+ const tc=$('toCheckout');if(tc)tc.onclick=()=>{closeCart();show('checkout')};
+}
+function renderCo(){
+ const L=lines();
+ $('coLines').innerHTML=L.map(l=>`<div class="line" style="padding:10px 0"><span class="n" style="font-size:14px">${l.n}</span><span class="p" style="font-size:14px">${l.later?'상담 후':won(l.p)}</span><span class="d">${l.d}</span></div>`).join('');
+ $('coSum').innerHTML=sumHTML(totals(L));
+ const T2=totals(L),hs=L.some(l=>l.later);$('payBtn').textContent=T2.t?`${won(T2.t)} 결제하기${hs?' + 구독 상담 신청':''}`:'구독 상담 신청하기';
+}
+let prevN=0;
+function renderFab(){const L=lines(),T=totals(L),n=(sub?1:0)+Object.values(cart).reduce((a,b)=>a+b,0);
+ $('fabN').textContent=n;
+ $('fabL').textContent=n?(T.t?'바로 결제 (부가세 포함)':'구독 상담 신청'):'장바구니가 비어 있습니다';
+ $('fabT').textContent=n?(T.t?won(T.t):'월 '+won(L.find(l=>l.later).p)):'담은 상품 0개';
+ if(n!==prevN){const f=$('fab');f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');prevN=n}}
+function upd(){renderShop();renderCart();renderCo();renderFab();try{localStorage.setItem(KEY,JSON.stringify({sub,cart,term}))}catch(_){}}
+let lastFocus=null;
+function openCart(){lastFocus=document.activeElement;renderCart();$('drawer').classList.add('on');$('closeCart').focus()}
+function closeCart(){$('drawer').classList.remove('on');if(lastFocus)lastFocus.focus()}
+function show(p){$('fab').hidden=p!=='shop';['shop','checkout','done'].forEach(x=>{const el=$(x);if(x==='shop')el.style.display=p==='shop'?'':'none';else el.classList.toggle('on',x===p)});if(p==='checkout')renderCo();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+ 
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.term!==undefined&&b.closest('.seg')){term=+b.dataset.term;renderShop();return}
+  if(b.dataset.add){cart[b.dataset.add]=1;upd();openCart();return}
+ if(b.dataset.inc){const it=items.find(x=>x.id===b.dataset.inc);cart[it.id]=Math.min(it.max,cart[it.id]+1);upd();return}
+ if(b.dataset.dec){const id=b.dataset.dec;cart[id]--;if(!cart[id])delete cart[id];upd();return}
+ if(b.dataset.rm){if(b.dataset.rm==='sub')sub=null;else delete cart[b.dataset.rm];upd();if(!lines().length&&$('checkout').classList.contains('on'))show('shop');return}
+ if(b.dataset.sub!==undefined){sub={i:+b.dataset.sub,term};upd();openCart();return}
+ 
+});
+$('codeBtn').onclick=()=>{const v=$('codeIn').value.trim().toUpperCase();if(CODES[v]){code=v;$('codeMsg').textContent='할인 코드가 적용되었습니다.'}else{code=null;$('codeMsg').textContent=v?'쓸 수 없는 코드입니다. 철자를 확인해 주세요.':''}upd()};
+$('openCart').onclick=openCart;$('fab').onclick=openCart;$('closeCart').onclick=closeCart;$('dim').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))closeCart()});
+$('backShop').onclick=()=>show('shop');$('goShop').onclick=()=>{sub=null;cart={};code=null;upd();show('shop')};
+
+
+
+const payHints={'계좌이체':'주문을 확인한 뒤 법인 계좌와 결제 금액을 메일·문자로 안내해 드립니다. 3일 안에 입금이 확인되지 않으면 주문이 취소될 수 있습니다. 카드 결제는 준비 중입니다.'};
+const setHint=()=>$('payhint').textContent=payHints[document.querySelector('input[name=pay]:checked').value];
+document.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=setHint);setHint();
+
+const ag=[...document.querySelectorAll('.a')];
+$('a_all').onchange=e=>ag.forEach(a=>a.checked=e.target.checked);
+ag.forEach(a=>a.onchange=()=>$('a_all').checked=ag.every(x=>x.checked));
+
+const rules=[['g_name','e_name',v=>v.trim()?'':'담당자 이름을 적어 주세요'],['g_tel','e_tel',v=>/^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.trim())?'':'010-0000-0000 형식으로 적어 주세요'],['g_mail','e_mail',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())?'':'이메일 주소를 확인해 주세요']];
+rules.forEach(([i,e,f])=>{$(i).addEventListener('blur',()=>$(e).textContent=f($(i).value));$(i).addEventListener('input',()=>{if($(e).textContent)$(e).textContent=f($(i).value)})});
+let last=null;
+const API='https://uilmui-contact.uilmui.workers.dev',T0=Date.now();
+$('guestForm').onsubmit=async e=>{
+ e.preventDefault();if($('payBtn').disabled)return;
+ let first=null;rules.forEach(([i,er,f])=>{const m=f($(i).value);$(er).textContent=m;if(m&&!first)first=$(i)});
+ $('e_agree').textContent=ag.every(a=>a.checked)?'':'필수 항목에 모두 동의해 주세요';
+ if(first){first.focus();return} if(!ag.every(a=>a.checked)){$('a_all').focus();return}
+ const L=lines(),T=totals(L),d=new Date(),p2=n=>String(n).padStart(2,'0'),no='U'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+String(Math.floor(Math.random()*90)+10);
+ const memo=[`주문번호 ${no}`,'',...L.map(l=>`- ${l.n}: ${l.later?'월 '+won(l.p)+' (상담 후 계약)':won(l.p)}${l.later?'\n  '+l.d:''}`),'',`단건 상품 금액 ${won(T.s)} / 할인 ${won(T.dc)} / 부가세 ${won(T.v)} / 결제 금액 ${won(T.t)}`,`결제 방법: ${document.querySelector('input[name=pay]:checked').value}`,`사업자등록번호: ${$('g_bno').value.trim()||'—'}`,`요청 사항: ${$('g_memo').value.trim()||'—'}`].join('\n');
+ const btn=$('payBtn'),old=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({purpose:'주문 요청',biz:$('g_biz').value.trim(),need:L.map(l=>l.n).join(', ').slice(0,60),budget:T.t?won(T.t)+' (부가세 포함)':'구독 상담',nm:$('g_name').value.trim(),ph:$('g_tel').value.trim(),em:$('g_mail').value.trim(),memo,agree:true,hp:$('hp').value,t:Date.now()-T0})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0}
+ catch(_){btn.disabled=false;btn.textContent=old;$('e_agree').textContent='주문을 보내지 못했습니다. 잠시 뒤 다시 누르거나 010-4069-3969로 전화 주세요.';return}
+ btn.disabled=false;btn.textContent=old;
+ last={no,name:$('g_name').value,total:T.t,pay:document.querySelector('input[name=pay]:checked').value};
+ $('orderNo').textContent='주문번호 '+no;
+ $('doneTable').innerHTML=L.map(l=>`<tr><td>${esc(l.n)}</td><td>${l.later?'상담 후 계약':won(l.p)}</td></tr>`).join('')+`<tr><td>부가세</td><td>${won(T.v)}</td></tr><tr><td><b>결제 금액 (${esc(last.pay)})</b></td><td>${won(T.t)}</td></tr>`;
+ try{localStorage.removeItem(KEY)}catch(_){}
+ show('done');
+};
+upd();
+if(location.hash==='#cart')openCart();
+}
+</script>
+</body>
+</html>
