@@ -265,8 +265,36 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="uIntroStyle">
+#uIntro{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;overflow:hidden}
+#uIntro .ui-stage{position:relative;display:grid;place-items:center;width:100%;height:100%}
+#uIntro .ui-slogan{position:absolute;margin:0;padding:0 24px;color:#fff;font-family:Pretendard,system-ui,sans-serif;font-weight:700;font-size:clamp(22px,4.2vw,54px);letter-spacing:-.02em;line-height:1.3;text-align:center;white-space:nowrap}
+#uIntro .ui-slogan span{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+#uIntro .ui-slogan .sp{width:.28em}
+#uIntro .ui-slogan .dot{color:#2443D6}
+#uIntro .ui-br{display:none}
+#uIntro .ui-mark{position:absolute;width:clamp(170px,26vw,360px);opacity:0;will-change:transform,opacity}
+#uIntro .ui-mark svg{display:block;width:100%;height:auto}
+#uIntro .ui-skip{position:absolute;right:24px;bottom:22px;background:none;border:0;color:#6b6f76;font:500 13px/1 Pretendard,system-ui,sans-serif;letter-spacing:.02em;padding:10px 6px;cursor:pointer}
+#uIntro .ui-skip:hover,#uIntro .ui-skip:focus-visible{color:#fff}
+#uIntro .ui-skip:focus-visible{outline:1px solid #fff;outline-offset:2px}
+html.ui-lock,html.ui-lock body{overflow:hidden}
+#uSite{transform-origin:50% 0;will-change:transform}
+.ui-replay{position:fixed;left:16px;bottom:16px;z-index:9998;background:#111;color:#fff;border:0;border-radius:999px;font:600 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;cursor:pointer;opacity:.85}
+@media (max-width:560px){#uIntro .ui-br{display:inline}#uIntro .ui-brsp{display:none}#uIntro .ui-slogan{font-size:clamp(24px,7vw,34px)}}
+</style>
 </head>
 <body>
+<!-- UILMUI intro: start -->
+<div id="uIntro" role="img" aria-label="A store agent for every owner. UILMUI">
+  <div class="ui-stage">
+    <p class="ui-slogan" data-text="A store agent|for every owner."></p>
+    <div class="ui-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6324 1468" fill="#FFFFFF"><path transform="translate(-110,1448) scale(1,-1)" d="M988 1448V542C988 388 880 278 720 278C560 278 450 388 450 542V1448H110V514C110 190 354 -20 720 -20C1084 -20 1330 190 1330 514V1448Z"/><path transform="translate(1248.08,1448) scale(1,-1)" d="M450 1448H110V0H450Z"/><path transform="translate(1726.1599999999999,1448) scale(1,-1)" d="M110 0H1058V278H450V1448H110Z"/><path transform="translate(2770.24,1448) scale(1,-1)" d="M110 1448V0H442V904H454L806 8H1022L1374 900H1386V0H1718V1448H1296L922 536H906L532 1448Z"/><path transform="translate(4516.32,1448) scale(1,-1)" d="M988 1448V542C988 388 880 278 720 278C560 278 450 388 450 542V1448H110V514C110 190 354 -20 720 -20C1084 -20 1330 190 1330 514V1448Z"/><path transform="translate(5874.4,1448) scale(1,-1)" d="M450 1448H110V0H450Z"/></svg></div>
+  </div>
+  <button class="ui-skip" type="button" aria-label="인트로 건너뛰기">Skip</button>
+</div>
+<!-- UILMUI intro: end -->
+
 
 <header class="top">
   <div class="in">
@@ -282,7 +310,7 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
   <div class="hero">
     <div class="in">
       <div class="herocard">
-        <h1>모든 사업자에게,<br>똑똑한 업무 에이전트를.</h1>
+        <h1>모든 대표님에게,<br>맞춘 에이전트를.</h1>
         <p>지금은 홍보와 디자인부터 대신합니다. 기획 · 제작 · 업로드까지 월 구독으로.</p>
         <a class="btn" href="#contact">우리 브랜드 상담하기</a>
         <span class="down">아래로 내려 보세요</span>
@@ -566,6 +594,87 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cart-sub],
  if(b.dataset.cartSub!==undefined){v.sub={i:+b.dataset.cartSub,term:+((document.querySelector('.seg button[aria-pressed="true"]')||{}).dataset||{}).term||0};v.term=v.sub.term}else{v.cart[b.dataset.cartItem]=1}
  put(v);location.href='shop.html#cart'});
 draw();window.addEventListener('pageshow',draw)}
+</script>
+<script id="uIntroScript">
+(function(){
+  var intro=document.getElementById('uIntro'); if(!intro) return;
+  var DEMO=false; /* true면 매번 재생 + 다시 보기 버튼 (시안용) */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var site=document.createElement('div'); site.id='uSite';
+  Array.prototype.slice.call(document.body.childNodes).forEach(function(n){ if(n!==intro && !(n.id==='uIntroScript')) site.appendChild(n); });
+  document.body.insertBefore(site,intro.nextSibling);
+  var slogan=intro.querySelector('.ui-slogan'), mark=intro.querySelector('.ui-mark'), text=slogan.getAttribute('data-text');
+  var anims=[], timers=[], done=false;
+  function build(){
+    slogan.innerHTML='';
+    Array.from(text).forEach(function(ch,i,arr){
+      var s=document.createElement('span');
+      if(ch==='|'){ var br=document.createElement('br'); br.className='ui-br'; slogan.appendChild(br); var sp=document.createElement('span'); sp.className='sp ui-brsp'; sp.innerHTML='&nbsp;'; slogan.appendChild(sp); return; }
+      if(ch===' '){ s.className='sp'; s.innerHTML='&nbsp;'; }
+      else { s.textContent=ch; if(ch==='.'&&i===arr.length-1) s.className='dot'; }
+      slogan.appendChild(s);
+    });
+  }
+  function A(el,k,o){ var a=el.animate(k,o); anims.push(a); return a; }
+  function at(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function finish(){
+    if(done) return; done=true;
+    timers.forEach(clearTimeout); anims.forEach(function(a){ try{a.cancel()}catch(e){} });
+    intro.style.display='none'; site.style.transform='none'; site.style.opacity='';
+    document.documentElement.classList.remove('ui-lock');
+    try{ sessionStorage.setItem('uilmuiIntro','1') }catch(e){}
+    if(DEMO) showReplay();
+  }
+  function showReplay(){
+    if(document.querySelector('.ui-replay')) return;
+    var b=document.createElement('button'); b.className='ui-replay'; b.type='button'; b.textContent='인트로 다시 보기';
+    b.onclick=function(){ b.remove(); play(); }; document.body.appendChild(b);
+  }
+  function play(){
+    done=false; anims=[]; timers=[];
+    build(); intro.style.display=''; intro.style.opacity=1; mark.style.opacity=0;
+    document.documentElement.classList.add('ui-lock'); window.scrollTo(0,0);
+    if(reduce){ intro.style.transition='opacity .4s'; at(600,function(){ intro.style.opacity=0; }); at(1000,finish); return; }
+    var spans=Array.from(slogan.querySelectorAll('span')).filter(function(x){return x.offsetParent!==null});
+    /* 1. 슬로건이 한 글자씩 나타남 */
+    spans.forEach(function(s,i){
+      A(s,[{opacity:0,transform:'translateY(14px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],
+        {duration:500,delay:200+i*25,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+    });
+    var tGather=200+spans.length*25+500+700;
+    /* 2. 글자들이 가운데로 모임 */
+    at(tGather,function(){
+      var st=intro.getBoundingClientRect(), cx=st.left+st.width/2, cy=st.top+st.height/2;
+      spans.forEach(function(s,i){
+        var r=s.getBoundingClientRect(), dx=cx-(r.left+r.width/2), dy=cy-(r.top+r.height/2);
+        var dist=Math.abs(dx);
+        A(s,[{opacity:1,transform:'translate(0,0) scale(1)',filter:'blur(0)'},
+             {opacity:1,transform:'translate('+dx*.55+'px,'+dy*.55+'px) scale(.8)',filter:'blur(0)',offset:.55},
+             {opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.2)',filter:'blur(2px)'}],
+          {duration:700,delay:Math.max(0,100-dist*.2),easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+      });
+    });
+    /* 3. 가운데에서 로고가 나타남 */
+    var tMark=tGather+500;
+    at(tMark,function(){
+      A(mark,[{opacity:0,transform:'scale(.55)',filter:'blur(8px)'},{opacity:1,transform:'scale(1.04)',filter:'blur(0)',offset:.7},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],
+        {duration:650,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+    });
+    /* 4. 줌 아웃되며 홈페이지가 열림 */
+    var tOpen=tMark+650+600;
+    at(tOpen,function(){
+      A(mark,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.82)'}],{duration:850,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+      A(intro,[{opacity:1},{opacity:1,offset:.25},{opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+      A(site,[{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:950,easing:'cubic-bezier(.2,.7,.1,1)',fill:'forwards'});
+    });
+    at(tOpen+1000,finish);
+  }
+  intro.querySelector('.ui-skip').addEventListener('click',finish);
+  var seen=false; try{ seen=sessionStorage.getItem('uilmuiIntro')==='1' }catch(e){}
+  if(!DEMO && seen){ intro.style.display='none'; return; }
+  function start(){ play(); }
+  if(document.fonts&&document.fonts.load){ Promise.race([document.fonts.load('700 40px Pretendard'),new Promise(function(r){setTimeout(r,800)})]).then(start); } else start();
+})();
 </script>
 </body>
 </html>
