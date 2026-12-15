@@ -208,7 +208,7 @@ h1,h2,h3,p{margin:0}
 
 <div class="box">
 <h3>결제 방법</h3>
-<div class="pay"><label><input type="radio" name="pay" value="계좌이체" checked> 계좌이체 (세금계산서 발행)</label></div>
+<div class="pay"><label><input type="radio" name="pay" value="카드" checked> 신용 · 체크카드</label><label><input type="radio" name="pay" value="계좌이체"> 계좌이체 (세금계산서 발행)</label></div>
 <p class="hint" id="payhint"></p>
 </div>
 
@@ -244,6 +244,30 @@ h1,h2,h3,p{margin:0}
 .done td{border-top:1px solid var(--line);padding:9px 4px}
 .done td:last-child{text-align:right;font-weight:700}
 </style>
+<style>
+.pm{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.pm.on{display:flex}
+.pm .dim2{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.pm .box2{position:relative;background:var(--bg);border-radius:18px;width:min(420px,100%);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pm header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.pm header b{font-size:16px}
+.pm .body{padding:20px 18px;display:grid;gap:12px}
+.pm dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+.pm dt{color:var(--sub)}.pm dd{margin:0;text-align:right;font-weight:600}
+.pm .amt{font-size:26px;font-weight:800;text-align:right}
+.pm .wait{background:var(--band);border-radius:12px;padding:14px;font-size:14px;line-height:1.6}
+.pm .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+<div class="pm" id="paymodal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+<div class="dim2" id="pmDim"></div>
+<div class="box2">
+<header><b id="pmTitle">카드 결제</b><button class="x" id="pmClose" aria-label="닫기">×</button></header>
+<div class="body">
+<dl><dt>상점</dt><dd>주식회사 유일무이</dd><dt>상품</dt><dd id="pmName"></dd><dt>주문번호</dt><dd id="pmNo"></dd></dl>
+<div class="amt" id="pmAmt"></div>
+<div class="wait"><b>카드 결제를 준비하고 있습니다</b><br>결제대행사 연동이 끝나면 이 자리에 카드 결제창이 열립니다. 지금은 계좌이체로 주문해 주시거나 010-4069-3969로 연락 주세요.</div>
+<div class="row"><button class="btn ghost" id="pmCancel">닫기</button><button class="btn blue" id="pmBank">계좌이체로 주문</button></div>
+</div></div></div>
 <section class="page wrap" id="done"><div class="done">
 <h2>주문 요청이 접수되었습니다</h2>
 <p>영업일 하루 안에 담당자가 연락드려 주문을 확인하고 결제 방법을 안내해 드립니다. 자료와 일정은 그때 함께 정하고, 작업은 결제 확인 뒤 시작합니다.</p>
@@ -335,7 +359,18 @@ $('backShop').onclick=()=>show('shop');$('goShop').onclick=()=>{sub=null;cart={}
 
 
 
-const payHints={'계좌이체':'주문을 확인한 뒤 법인 계좌와 결제 금액을 메일·문자로 안내해 드립니다. 3일 안에 입금이 확인되지 않으면 주문이 취소될 수 있습니다. 카드 결제는 준비 중입니다.'};
+const payHints={'카드':'결제하기를 누르면 결제대행사의 카드 결제창이 열립니다. 카드 정보는 결제대행사가 처리하며, 유일무이는 카드 번호를 받거나 저장하지 않습니다.','계좌이체':'주문을 확인한 뒤 법인 계좌와 결제 금액을 메일·문자로 안내해 드립니다. 3일 안에 입금이 확인되지 않으면 주문이 취소될 수 있습니다.'};
+/* 결제대행사(PG) 연동 자리: 가맹 계약 후 provider와 clientKey를 넣고 requestCard 안의 표시 부분을 PG 결제창 호출로 바꾼다 */
+const PG={provider:'',clientKey:''};
+function requestCard(order){
+ if(!PG.clientKey){openPay(order);return false}
+ return false;
+}
+function openPay(order){
+ $('pmAmt').textContent=won(order.amount);$('pmName').textContent=order.name;$('pmNo').textContent=order.no;
+ $('paymodal').classList.add('on');$('pmClose').focus();
+}
+function closePay(){$('paymodal').classList.remove('on');$('payBtn').focus()}
 const setHint=()=>$('payhint').textContent=payHints[document.querySelector('input[name=pay]:checked').value];
 document.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=setHint);setHint();
 
@@ -347,6 +382,9 @@ const rules=[['g_name','e_name',v=>v.trim()?'':'담당자 이름을 적어 주�
 rules.forEach(([i,e,f])=>{$(i).addEventListener('blur',()=>$(e).textContent=f($(i).value));$(i).addEventListener('input',()=>{if($(e).textContent)$(e).textContent=f($(i).value)})});
 let last=null;
 const API='https://uilmui-contact.uilmui.workers.dev',T0=Date.now();
+$('pmClose').onclick=closePay;$('pmCancel').onclick=closePay;$('pmDim').onclick=closePay;
+$('pmBank').onclick=()=>{document.querySelector('input[name=pay][value=계좌이체]').checked=true;setHint();closePay();$('payBtn').scrollIntoView({block:'center'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('paymodal').classList.contains('on'))closePay()});
 $('guestForm').onsubmit=async e=>{
  e.preventDefault();if($('payBtn').disabled)return;
  let first=null;rules.forEach(([i,er,f])=>{const m=f($(i).value);$(er).textContent=m;if(m&&!first)first=$(i)});
@@ -354,6 +392,8 @@ $('guestForm').onsubmit=async e=>{
  if(first){first.focus();return} if(!ag.every(a=>a.checked)){$('a_all').focus();return}
  const L=lines(),T=totals(L),d=new Date(),p2=n=>String(n).padStart(2,'0'),no='U'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+String(Math.floor(Math.random()*90)+10);
  const memo=[`주문번호 ${no}`,'',...L.map(l=>`- ${l.n}: ${l.later?'월 '+won(l.p)+' (상담 후 계약)':won(l.p)}${l.later?'\n  '+l.d:''}`),'',`단건 상품 금액 ${won(T.s)} / 할인 ${won(T.dc)} / 부가세 ${won(T.v)} / 결제 금액 ${won(T.t)}`,`결제 방법: ${document.querySelector('input[name=pay]:checked').value}`,`사업자등록번호: ${$('g_bno').value.trim()||'—'}`,`요청 사항: ${$('g_memo').value.trim()||'—'}`].join('\n');
+ const payWay=document.querySelector('input[name=pay]:checked').value;
+ if(payWay==='카드'&&T.t>0){requestCard({no,amount:T.t,name:L.filter(l=>!l.later).map(l=>l.n).join(', ')});return}
  const btn=$('payBtn'),old=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({purpose:'주문 요청',biz:$('g_biz').value.trim(),need:L.map(l=>l.n).join(', ').slice(0,60),budget:T.t?won(T.t)+' (부가세 포함)':'구독 상담',nm:$('g_name').value.trim(),ph:$('g_tel').value.trim(),em:$('g_mail').value.trim(),memo,agree:true,hp:$('hp').value,t:Date.now()-T0})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0}
  catch(_){btn.disabled=false;btn.textContent=old;$('e_agree').textContent='주문을 보내지 못했습니다. 잠시 뒤 다시 누르거나 010-4069-3969로 전화 주세요.';return}
