@@ -396,7 +396,7 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
           <tr><td>피드 · 카드뉴스 1장</td><td>1건</td></tr><tr><td>스토리 · 배너 · 썸네일 1종</td><td>1건</td></tr><tr><td>포스터 · 전단 1면</td><td>2건</td></tr><tr><td>숏폼 영상 15초 (사진 편집형)</td><td>4건</td></tr><tr><td>목록에 없는 작업</td><td>요청할 때 안내</td></tr><tr><td>월 작업량을 넘는 작업</td><td>1건 40,000원</td></tr>
         </tbody></table><p>건수 안에서 작업 종류는 자유입니다. 남은 건은 다음 달로 이월 · 건당 수정 2회</p></div></details>
         <details><summary>하지 않는 일</summary><div class="tb"><p>세무 · 노무 · 법률 신고 대행, 촬영, 광고비는 구독에 들어 있지 않습니다.</p></div></details>
-        <details><summary>약정 중간에 그만둘 때</summary><div class="tb"><p>약정으로 받은 할인만 돌려받습니다. 남은 달 요금이나 따로 정한 위약금은 없습니다.</p><div class="calc" id="calc"></div><p>회사 책임으로 그만두거나, 약관이 바뀌어 동의하지 않고 해지할 때는 돌려받지 않습니다. 약정 없는 구독은 다음 결제일 14일 전까지 신청하면 다음 달부터 청구하지 않습니다.</p></div></details>
+        <details><summary>약정 중간에 그만둘 때</summary><div class="tb"><p>그동안 받은 약정 할인과 면제받은 셋업비만 정산합니다. 남은 달 요금이나 따로 정한 위약금은 없습니다.</p><div class="calc" id="calc"></div><p>회사 책임으로 그만두거나, 이용 조건이 바뀌어 동의하지 않고 해지할 때는 정산하지 않습니다. 약정 없는 구독은 다음 결제일 14일 전까지 신청하면 다음 달부터 청구하지 않습니다. <a href="refund.html" style="text-decoration:underline">취소 · 환불 규정 전체 보기</a></p></div></details>
       </div>
 
       <div class="banner kids"><div><h3>어린이집 원아모집 체험 세트</h3><p>포스터 · 전단 · 인스타 피드 4장 · 스토리 2장을 원의 운영 방향에 맞춰 한 번에. 150,000원(부가세 별도) · 2026년 12월 31일까지 선착순 10곳 · 계약 후 3일 안에 파일 납품 · 체험 후 구독하시면 체험비를 첫 달 요금에서 빼 드립니다.</p></div><a class="btn" href="#contact" data-need="kids">체험 세트 신청</a></div>
@@ -456,7 +456,7 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
   <div class="in">
     <div><b>UILMUI</b>상호 주식회사 유일무이 · 대표 임용석<br>사업자등록번호 697-86-03969<br>통신판매업 신고번호 신고 진행 중<br>서울특별시 성동구 왕십리로 326, 6층 612호</div>
     <div><b>연락</b>메일 <a href="mailto:uilmui@uilmui.com">uilmui@uilmui.com</a><br>전화 <a href="tel:01040693969">010-4069-3969</a></div>
-    <div><b>안내</b><a href="privacy.html" style="text-decoration:underline">개인정보 처리방침</a><br>이용 조건과 취소 · 환불은 계약서와 견적서에 적어 드립니다.</div>
+    <div><b>안내</b><a href="privacy.html" style="text-decoration:underline">개인정보 처리방침</a> · <a href="refund.html" style="text-decoration:underline">취소 · 환불 규정</a></div>
   </div>
 </footer>
 
@@ -507,7 +507,7 @@ function render(){
  document.getElementById('termnote').textContent=(term===12?`12개월 약정 · 매달 정액 할인 · 셋업비 ${won(SETUP)} 면제`:term===6?`6개월 약정 · 매달 정액 할인 · 셋업비 ${won(SETUP)} 별도`:`약정 없음 · 언제든 해지 · 셋업비 ${won(SETUP)} 별도`)+' · 출시 기념가는 선착순 10곳';
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.term===term));
  const t=tiers[1],diff=t.d[12];
- document.getElementById('calc').innerHTML=`<span>예시: Standard 12개월 약정, 4개월 이용 후 해지</span><span></span><span>받은 월 할인 (${won(t.list)} − ${won(t.list-diff)}) × 4</span><span>${won(diff*4)}</span><span>면제받은 셋업비</span><span>${won(SETUP)}</span><span class="s">돌려받는 금액</span><span class="s">${won(diff*4+SETUP)}</span>`;
+ document.getElementById('calc').innerHTML=`<span>예시: Standard 12개월 약정, 4개월 이용 후 해지</span><span></span><span>받은 월 할인 (${won(t.list)} − ${won(t.list-diff)}) × 4</span><span>${won(diff*4)}</span><span>면제받은 셋업비</span><span>${won(SETUP)}</span><span class="s">정산할 금액</span><span class="s">${won(diff*4+SETUP)}</span>`;
  bindNeed();
 }
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{term=+b.dataset.term;render()});
