@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ko_KR">
 
 <title>유일무이 UILMUI · 홍보·디자인 월 구독</title>
-<meta name="claude:search" content="주식회사 유일무이 홈페이지. 홍보·디자인 월 구독 요금, 브랜드별 제작 사례, 어린이집 원아모집 체험 세트, 상담 문의 양식이 있는 회사 소개 웹사이트입니다.">
+<meta name="claude:search" content="주식회사 유일무이 홈페이지. 홍보·디자인 월 구독 요금, 업종별 한 달 운영 예시, 어린이집 원아모집 체험 세트, 상담 문의 양식이 있는 회사 소개 웹사이트입니다.">
 <meta name="description" content="주식회사 유일무이. 기획부터 제작·업로드까지 홍보·디자인을 매달 대신 맡습니다. 어린이집 원아모집 체험 세트 운영 중.">
 <style>
 @font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(fonts/Pretendard-Regular.woff2) format('woff2')}
@@ -125,6 +125,14 @@ h2{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.25;letter-spacing:-.0
 .post b{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
 .post.big{background:var(--ink);color:#fff}.post.big b{color:#a9acb2}
 .board .cap{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.board .st{display:inline-block;vertical-align:3px;margin-left:6px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--band);color:var(--sub)}
+.board .st.on{background:#2443D6;color:#fff}
+.board .mh{margin:22px 0 0;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.board .grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.board .every{margin:8px 0 0;font-size:12px;color:var(--sub)}
+.board .sum b{font-size:15px;margin-top:4px}
+@media(max-width:860px){.tabs button span.c{display:none}.tabs button{white-space:nowrap}.board .grid.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.board .bh{flex-direction:column}.board .sum{text-align:left;white-space:normal}}
+
 
 
 .board .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
@@ -361,7 +369,7 @@ html.ui-lock,html.ui-lock body{overflow:hidden}
           <p class="eyebrow">이런 상황이라면</p>
           <h2>계정은 만들었는데,<br>마지막 게시물이 한 달 전인가요?</h2>
           <p class="lead">바쁜 달엔 멈추고, 올릴 때마다 분위기가 바뀝니다.<br>계획을 먼저 세우면 꾸준함은 따라옵니다.</p>
-          <a class="more" href="#work">작업물 보기 ↓</a>
+          <a class="more" href="#work">한 달 예시 보기 ↓</a>
         </div>
         <div class="card calcard" aria-label="게시 기록 예시 그림">
           <div class="t"><span>지난달 게시 기록</span><small>예시</small></div>
@@ -379,9 +387,9 @@ html.ui-lock,html.ui-lock body{overflow:hidden}
 
   <section id="work">
     <div class="in">
-      <div class="head"><h2>브랜드별 제작 사례.</h2><p>모두 포트폴리오용 가상 브랜드입니다</p></div>
+      <div class="head"><h2>맡기면, 한 달이 이렇게 갑니다.</h2><p>어린이집은 지금 신청받고 있습니다 · 보이는 자료는 모두 예시입니다</p></div>
       <div class="ex">
-        <div class="tabs" role="tablist" aria-label="브랜드" id="tabs"></div>
+        <div class="tabs" role="tablist" aria-label="업종" id="tabs"></div>
         <div class="card board" role="tabpanel" id="board"></div>
       </div>
     </div>
@@ -498,26 +506,36 @@ const won=n=>n.toLocaleString('ko-KR')+'원';
 /* 지난달 게시 기록 그림: 28칸 중 2칸만 채움 */
 document.getElementById('mgrid').innerHTML=Array.from({length:28},(_,i)=>`<i class="${[3,17].includes(i)?'on':''}">${i+1}</i>`).join('');
 
-/* 브랜드별 제작 사례 — 모두 포트폴리오용 가상 브랜드 */
+/* 맡기면, 한 달이 이렇게 갑니다 — 어린이집은 운영 중, 다른 업종은 예시(가상 브랜드) */
 const ex=[
- {k:'OHU',c:'헤어살롱',t:'오픈 홍보물 · 인스타그램',d:'포스터 · 피드 · 가격표 · 스토리',img:'ohu',n:6},
- {k:'MUI',c:'스킨케어',t:'제품 런칭 인스타그램',d:'피드 9장 중 6장',img:'mui',n:6},
- {k:'IUMLIU',c:'여성복',t:'시즌 룩북 인스타그램',d:'피드 12장 중 6장',img:'iumliu',n:6},
- {k:'B&B',c:'베이커리',t:'오픈 홍보물 세트',d:'전단 · 카드뉴스 · 피드 · 메뉴판 · 스토리',img:'bnb',n:6},
- {k:'MOOK',c:'한옥 스테이',t:'브랜드 웹사이트',d:'4페이지 · 객실 · 예약',img:'mook',n:4,w:1},
- {k:'ARC',c:'필라테스',t:'브랜드 웹사이트',d:'4페이지 · 클래스 · 요금',img:'arc',n:4,w:1},
- {k:'Grenat',c:'와인바',t:'브랜드 웹사이트',d:'4페이지 · 메뉴 · 예약',img:'grenat',n:4,w:1},
- {k:'NOTCH',c:'테일러숍',t:'광고 영상 15초',d:'가로 16:9 · 세로 9:16',film:1}];
+ {k:'어린이집',st:'신청 가능',g5:1,plan:'스탠다드 기준 · 고정 서류 12종 · 새 디자인 월 4건 · 소식 리포트 매주',
+  w:[['가정통신문 · 월간 활동 계획','주간 놀이 계획'],['성탄 잔치 안내','주간 놀이 계획'],['겨울철 건강 안내','주간 놀이 계획'],['한 해 돌아보기','1월 계획 준비']],every:'매주 금요일 · 원장님 소식 리포트',
+  img:['kids-newsletter','kids-monthly','kids-weekly','kids-event','kids-report'],alt:['12월 가정통신문','12월 활동 계획','주간 놀이 계획','성탄 잔치 안내','원장님 소식 리포트'],
+  rep:'이번 달 서류 14건 · 새 디자인 3건 · 소식 리포트 4회',cap:'예시 자료입니다. 실제 원의 자료가 아니며, 놀이 사진은 원에서 넣습니다.'},
+ {k:'Cafe & Bakery',st:'예시',plan:'스탠다드 기준 · 월 20건 · 종류 자유',
+  w:[['겨울 신메뉴 피드','매장 스토리'],['메뉴판 정리','카드뉴스'],['연말 영업시간 공지','스토리'],['한 해 감사 인사','1월 계획']],every:'매주 · 문구 작성 · 예약 업로드',
+  img:[1,2,3,4,5,6].map(n=>'bnb-'+n),alt:'B&B 베이커리',rep:'이번 달 20건 · 월말 반응 리포트',cap:'포트폴리오용 가상 브랜드 B&B입니다. 사진은 AI 연출 이미지입니다.'},
+ {k:'Hair Salon',st:'예시',plan:'스탠다드 기준 · 월 20건 · 종류 자유',
+  w:[['시술 소개 피드','가격표'],['관리 팁 카드뉴스','스토리'],['예약 안내 스토리','디자이너 소개'],['연말 인사','1월 계획']],every:'매주 · 문구 작성 · 예약 업로드',
+  img:[1,2,3,4,5,6].map(n=>'ohu-'+n),alt:'OHU 헤어살롱',rep:'이번 달 20건 · 월말 반응 리포트',cap:'포트폴리오용 가상 브랜드 OHU입니다. 사진은 AI 연출 이미지입니다.'},
+ {k:'Skincare',st:'예시',plan:'스탠다드 기준 · 월 20건 · 종류 자유',
+  w:[['제품 소개 피드','사용 순서 카드뉴스'],['성분 이야기','스토리'],['고객 후기 정리','스토리'],['겨울 루틴 제안','1월 계획']],every:'매주 · 문구 작성 · 예약 업로드',
+  img:[1,2,3,4,5,6].map(n=>'mui-'+n),alt:'MUI 스킨케어',rep:'이번 달 20건 · 월말 반응 리포트',cap:'포트폴리오용 가상 브랜드 MUI입니다. 사진은 AI 연출 이미지입니다.'},
+ {k:'Fashion',st:'예시',plan:'스탠다드 기준 · 월 20건 · 종류 자유',
+  w:[['시즌 룩 피드','스토리'],['코디 제안','카드뉴스'],['입고 소식','스토리'],['연말 셀렉션','1월 계획']],every:'매주 · 문구 작성 · 예약 업로드',
+  img:[1,2,3,4,5,6].map(n=>'iumliu-'+n),alt:'IUMLIU 여성복',rep:'이번 달 20건 · 월말 반응 리포트',cap:'포트폴리오용 가상 브랜드 IUMLIU입니다. 사진은 AI 연출 이미지입니다.'}];
 const tabs=document.getElementById('tabs'),board=document.getElementById('board');
 function show(i){
- const e=ex[i];
- const body=e.film?`<video src="img/notch.mp4" poster="img/notch.jpg" controls muted playsinline preload="metadata" aria-label="NOTCH 광고 영상 15초"></video><div class="grid f3">${[1,2,3].map(n=>`<button type="button" data-src="img/notch-f${n}.jpg"><img src="img/notch-f${n}.jpg" alt="NOTCH 장면 ${n}" loading="lazy"></button>`).join('')}</div>`
-  :`<div class="grid${e.w?' w2':''}">${Array.from({length:e.n},(_,j)=>`<button type="button" data-src="img/${e.img}-${j+1}.jpg"><img src="img/${e.img}-${j+1}.jpg" alt="${e.k} ${e.t} ${j+1}" loading="lazy"></button>`).join('')}</div>`;
- board.innerHTML=`<div class="bh"><div><h3>${e.k}</h3><p>${e.c} · ${e.t}</p></div><div class="sum">${e.d}</div></div>${body}<p class="cap">포트폴리오용 가상 브랜드입니다. 사진은 AI로 만든 연출 이미지입니다.</p>`;
+ const e=ex[i],alt=j=>Array.isArray(e.alt)?e.alt[j]:`${e.alt} ${j+1}`;
+ const weeks=e.w.map((w,j)=>`<div class="week"><h4>${j+1}주</h4>${w.map((t,m)=>`<div class="post${m===0?' big':''}">${t}</div>`).join('')}</div>`).join('');
+ const grid=`<div class="grid${e.g5?' g5':''}">${e.img.map((n,j)=>`<button type="button" data-src="img/${n}.jpg"><img src="img/${n}.jpg" alt="${alt(j)}" loading="lazy"></button>`).join('')}</div>`;
+ board.innerHTML=`<div class="bh"><div><h3>${e.k} <span class="st${e.st==='신청 가능'?' on':''}">${e.st}</span></h3><p>${e.plan}</p></div><div class="sum">월말 리포트 예시<b>${e.rep}</b></div></div>
+ <h5 class="mh">01 이번 달 기획</h5><div class="weeks">${weeks}</div><p class="every">${e.every}</p>
+ <h5 class="mh">02 이달 나간 것</h5>${grid}<p class="cap">${e.cap}</p>`;
  board.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>open_(b.dataset.src,b.querySelector('img').alt));
  [...tabs.querySelectorAll('button')].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
 }
-tabs.innerHTML=ex.map(e=>`<button role="tab" type="button">${e.k}<span class="c">${e.c}</span></button>`).join('')+'<small>모두 가상 브랜드</small>';
+tabs.innerHTML=ex.map(e=>`<button role="tab" type="button">${e.k}<span class="c">${e.st}</span></button>`).join('')+'<small>업종이 달라도 요금은 같습니다</small>';
 tabs.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=ev=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[ev.key];if(m){ev.preventDefault();const n=(i+m+ex.length)%ex.length;show(n);tabs.querySelectorAll('button')[n].focus()}}});
 const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<button type="button" aria-label="닫기">✕</button><img alt="">';document.body.appendChild(lb);
 lb.querySelector('button').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
