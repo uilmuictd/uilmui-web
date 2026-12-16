@@ -279,7 +279,7 @@ footer b{display:block;color:var(--ink);margin-bottom:6px}
 #uIntro .ui-skip:hover,#uIntro .ui-skip:focus-visible{color:#fff}
 #uIntro .ui-skip:focus-visible{outline:1px solid #fff;outline-offset:2px}
 html.ui-lock,html.ui-lock body{overflow:hidden}
-#uSite{transform-origin:50% 0;will-change:transform}
+#uSite{transform-origin:50% 0}
 .ui-replay{position:fixed;left:16px;bottom:16px;z-index:9998;background:#111;color:#fff;border:0;border-radius:999px;font:600 12px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;cursor:pointer;opacity:.85}
 @media (max-width:560px){#uIntro .ui-br{display:inline}#uIntro .ui-brsp{display:none}#uIntro .ui-slogan{font-size:clamp(24px,7vw,34px)}}
 </style>
@@ -600,9 +600,11 @@ draw();window.addEventListener('pageshow',draw)}
   var intro=document.getElementById('uIntro'); if(!intro) return;
   var DEMO=false; /* true면 매번 재생 + 다시 보기 버튼 (시안용) */
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var site=document.createElement('div'); site.id='uSite';
-  Array.prototype.slice.call(document.body.childNodes).forEach(function(n){ if(n!==intro && !(n.id==='uIntroScript')) site.appendChild(n); });
-  document.body.insertBefore(site,intro.nextSibling);
+  var site=null;
+  function wrap(){ if(site) return; site=document.createElement('div'); site.id='uSite';
+    Array.prototype.slice.call(document.body.childNodes).forEach(function(n){ if(n!==intro && n.id!=='uIntroScript' && !(n.classList&&n.classList.contains('ui-replay'))) site.appendChild(n); });
+    document.body.insertBefore(site,intro.nextSibling); }
+  function unwrap(){ if(!site) return; while(site.firstChild) document.body.insertBefore(site.firstChild,site); site.remove(); site=null; }
   var slogan=intro.querySelector('.ui-slogan'), mark=intro.querySelector('.ui-mark'), text=slogan.getAttribute('data-text');
   var anims=[], timers=[], done=false;
   function build(){
@@ -620,7 +622,7 @@ draw();window.addEventListener('pageshow',draw)}
   function finish(){
     if(done) return; done=true;
     timers.forEach(clearTimeout); anims.forEach(function(a){ try{a.cancel()}catch(e){} });
-    intro.style.display='none'; site.style.transform='none'; site.style.opacity='';
+    intro.style.display='none'; unwrap();
     document.documentElement.classList.remove('ui-lock');
     try{ sessionStorage.setItem('uilmuiIntro','1') }catch(e){}
     if(DEMO) showReplay();
@@ -631,7 +633,7 @@ draw();window.addEventListener('pageshow',draw)}
     b.onclick=function(){ b.remove(); play(); }; document.body.appendChild(b);
   }
   function play(){
-    done=false; anims=[]; timers=[];
+    done=false; anims=[]; timers=[]; wrap();
     build(); intro.style.display=''; intro.style.opacity=1; mark.style.opacity=0;
     document.documentElement.classList.add('ui-lock'); window.scrollTo(0,0);
     if(reduce){ intro.style.transition='opacity .4s'; at(600,function(){ intro.style.opacity=0; }); at(1000,finish); return; }
